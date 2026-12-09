@@ -19,10 +19,10 @@ I cropped, resized and converted them to WebP for this site:
 | hero-counter-800.webp | intro.jpg | 800×533 | Hero (phones, via srcset) | same |
 | favourite-croissant.webp | products-02.jpg | 900×600 | Favourite: Butter Croissant | Croissant on a wooden tray |
 | favourite-milk-coffees.webp | products-01.jpg (centre crop) | 560×700 | Favourite: House Latte | Ring of milk coffees from above |
-| space-interior.webp | about.jpg (centre crop) | 1065×710 | The space (desktop) | Café interior from above |
-| space-interior-600.webp | about.jpg | 600×400 | The space (phones) | same |
-| space-coffee-sacks.webp | products-03.jpg | 560×314 | The space | Sacks of green coffee |
-| space-beans.webp | bg.jpg (crop) | 560×427 | The space | Roasted beans |
+| space-interior.webp | about.jpg (full frame) | 1900×710 | The space (desktop) | Café interior from above |
+| space-interior-phone.webp | about.jpg (3:2 crop) | 900×600 | The space (phones) | same |
+| space-coffee-sacks.webp | products-03.jpg | 800×449 | The space | Sacks of green coffee |
+| space-beans.webp | bg.jpg | 800×610 | The space | Roasted beans |
 
 ## Photos to shoot or replace for a real client
 
@@ -41,11 +41,11 @@ All are embedded in `index.html` as base64 WOFF2 (Latin subset). They come from 
 
 | Font | Use | Licence |
 |---|---|---|
-| Instrument Serif (regular and italic) | Headlines, logo | SIL OFL 1.1, `licenses/OFL-InstrumentSerif.txt` |
+| Gloock | Name and headings | SIL OFL 1.1, `licenses/OFL-Gloock.txt` |
 | Instrument Sans (400, 500) | Body, menu | SIL OFL 1.1, `licenses/OFL-InstrumentSans.txt` |
 | Inter (₱ glyph only, 400 and 500) | Peso sign, named "Peso" | SIL OFL 1.1, `licenses/OFL-Inter.txt` |
 
 ## Other
 
-- The favicon is an inline SVG ("n." on espresso brown), drawn in code. No file.
+- The favicon is an inline SVG (a cream "N" on espresso brown), drawn in code. No file.
 - No logos, text or layouts were copied from the reference sites (Kape Umali, Dabang Coffee, Yardstick, Tartine).

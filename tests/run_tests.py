@@ -81,6 +81,11 @@ async def main():
                 return r.width>0 && r.height>0 && !e.classList.contains('skip') && r.height<40 && !e.closest('p')}).map(e=>e.textContent.trim().slice(0,30))""")
             check(f"{w}px: tap targets at least 40px tall (links inside sentences excepted)", not targets, targets)
             if w in (360, 390):
+                pass
+            if w >= 900:
+                fit = await pg.evaluate("(()=>{const f=document.querySelector('.hero-frame').getBoundingClientRect(),t=document.querySelector('.hero-actions').getBoundingClientRect();return t.bottom<=f.bottom-24})()")
+                check(f"{w}px: hero buttons sit fully inside the photo frame", fit)
+            if w in (360, 390):
                 cta = await pg.evaluate("(()=>{const r=document.querySelector('.hero .btn').getBoundingClientRect();return r.bottom<=innerHeight})()")
                 check(f"{w}x{h}: 'View the menu' visible without scrolling", cta)
             await pg.screenshot(path=str(HERE / "screenshots" / f"full-{w}.png"), full_page=True)
@@ -104,7 +109,8 @@ async def main():
                     vis = await pg.evaluate(f"""(()=>{{const t=document.querySelector('.menu-tabs').getBoundingClientRect(),
                         hd=document.querySelector('#menu-{cat}').getBoundingClientRect();return hd.top>=t.bottom-2 && hd.top<innerHeight/2}})()""")
                     check(f"390px: sticky menu tab '{cat}' shows its heading below the tab bar", vis)
-            for label, target in [("Menu", "#menu-title"), ("Space", "#space-title"), ("Visit", "#visit-title")]:
+            links = [("Menu", "#menu-title"), ("Space", "#space")] + ([("Visit", "#visit-title")] if w < 720 else [])
+            for label, target in links:
                 await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(300)
                 await tap(pg, f'.nav a:text-is("{label}")'); await pg.wait_for_timeout(900)
                 check(f"{w}px: header link '{label}' works", await heading_in_view(pg, target))

@@ -130,6 +130,11 @@
   "detail": "[]"
  },
  {
+  "test": "1440px: hero buttons sit fully inside the photo frame",
+  "pass": true,
+  "detail": ""
+ },
+ {
   "test": "390px: every # link has a target",
   "pass": true,
   "detail": "[]"
@@ -216,11 +221,6 @@
  },
  {
   "test": "1440px: header link 'Space' works",
-  "pass": true,
-  "detail": ""
- },
- {
-  "test": "1440px: header link 'Visit' works",
   "pass": true,
   "detail": ""
  },
@@ -337,7 +337,7 @@
  {
   "test": "Demo: Copy message gives feedback (copied, or select-and-copy fallback)",
   "pass": true,
-  "detail": "Your browser blocked copying. The text is selected, so press Ctrl+C or long-press to copy."
+  "detail": "Copying was blocked. The text is selected, so press Ctrl+C or long-press to copy."
  },
  {
   "test": "Live: valid values become real links",

@@ -20,22 +20,23 @@ Open the page through a server, not by double-clicking `index.html`. Some browse
 
 ```
 index.html          the whole site: HTML, CSS, JavaScript and the embedded fonts
-assets/photos/      the eight photo files (WebP)
+assets/photos/      the photo files (WebP)
 licenses/           font licences (SIL Open Font License)
 tests/run_tests.py  87 automated checks (Playwright)
 README.md  TESTS.md  ASSETS.md
 ```
 
 `index.html` is split into labelled sections. Search for `============` to jump between them:
-SITE CONFIG → HEADER → HERO → HOUSE FAVOURITES → MENU → THE SPACE → VISIT → FOR CAFÉ OWNERS → FOOTER → script.
+SITE CONFIG → HEADER → HERO → HOUSE FAVOURITES → MENU → THE SPACE → VISIT → FOOTER → script.
 
 ## The visitor journey
 
-1. The first screen shows the café's photo, its name, **View the menu** and the opening time. Right under the photo are three links with the starting price of each category ("Coffee from ₱95").
+1. The first screen shows the café's photo, a short headline, **View the menu** and **Find us**. Right under the photo are three links with the starting price of each category ("Coffee from ₱95").
 2. **View the menu**, or one of the category links, jumps straight to the right heading. On phones, a category bar stays at the top while the visitor scrolls the menu.
-3. House favourites and The space show the food and the room.
-4. **Visit** has the hours table, the area, **Get directions** and **Ask about a group or diet**.
-5. Below a dashed "End of the Northbrew concept" line is the owners section, which is your sales pitch. Then the footer, with the concept notice.
+3. **The menu** is set like a printed menu card on a dark counter: centred title, three columns on desktop, dotted lines between each name and its price, 18 px text.
+4. House favourites and The space show the food and the room.
+5. **Visit** has the hours table, the area, **Get directions** and **Ask a question**.
+6. **One footer** holds everything else, in the same colours: the café's links and hours, then your line ("Own a café or restaurant? … Email Ian"), then the concept notice.
 
 ## Change things yourself
 
@@ -64,13 +65,13 @@ In **HOUSE FAVOURITES**, change `data-item="butter-croissant"` to another item's
 
 ### Opening hours
 
-Change the times in the **HOURS** table in the Visit section, and the two short lines in the footer. If you change the opening time, also update "Open daily from 9 AM" in the hero.
+Change the times in the **HOURS** table in the Visit section, and the two short lines in the footer.
 
 ### A photo
 
 Put the new file in `assets/photos/`. In `index.html`, change the `src`, the `width` and `height` (the image's real pixel size, which stops the page from jumping while it loads), and the `alt` text, which describes what is actually in the photo. Write the source and licence in ASSETS.md.
 
-Recommended sizes are listed in ASSETS.md. For the hero, also replace `hero-counter-800.webp` (an 800 px wide copy for phones), or delete the `srcset` and `sizes` attributes.
+Recommended sizes are listed in ASSETS.md. For the hero, also replace `hero-counter-800.webp` (an 800 px wide copy for phones), or delete the `srcset` and `sizes` attributes. The interior photo has a desktop version (`space-interior.webp`, wide) and a phone crop (`space-interior-phone.webp`), chosen by the `<picture>` element.
 
 ### Colours and fonts
 
@@ -106,9 +107,12 @@ Before a paid launch, tap every live button on a real phone with the owner prese
 
 - **The menu is HTML, not JavaScript data.** Google, screen readers and people with JavaScript off all see the full menu. Only the extras (starting prices, favourite prices, Copy buttons, live mode) need the script.
 - **The price is parsed from the text.** `Number("₱1,250".replace(/[^0-9.]/g, ""))` gives `1250`. There's no hidden `data-price` attribute to keep in sync. Pine Haven needed a test to catch duplicate prices; here the duplicates don't exist.
-- **One file, with photos beside it.** Fonts are embedded (about 105 KB) so the page never shows a fallback font flash and has no third-party requests. The photos stay separate files: embedding about 500 KB of images would make the HTML slow to load and painful to edit.
+- **One file, with photos beside it.** Fonts are embedded (about 80 KB) so the page never shows a fallback font flash and has no third-party requests. The photos stay separate files: embedding about 500 KB of images would make the HTML slow to load and painful to edit.
 - **The peso sign.** Instrument Sans has no ₱ glyph, so a 700-byte font named `Peso` (just that character, cut from Inter) is listed first in the font stack, with `unicode-range: U+20B1`. Without it, every price would mix two fonts.
-- **No hamburger menu on phones.** On a café site, a button called "Menu" is ambiguous. Three plain links fit on a 360 px screen.
+- **No hamburger menu on phones.** On a café site, a button called "Menu" is ambiguous. Three plain links fit on a 360 px screen. On desktop, "Visit" becomes the dark **Visit us** button, so there's only one way to it in the header.
+- **The hero frame grows with its text.** It uses `min-height`, not a fixed `height`. In the first version, a tall browser window pushed **View the menu** out of the frame. A test now checks that the buttons sit inside the photo at 1440 px.
+- **Photos at their natural shape.** The interior photo is 1900×710. Cropping it to a square and stretching it made it blurry, so desktop now shows it wide, and phones get a separate sharp crop.
+- **Fonts.** Gloock for the name and headings (a heavy, warm serif that reads like a café sign) and Instrument Sans for everything else.
 
 ## Deploy (only after you approve)
 

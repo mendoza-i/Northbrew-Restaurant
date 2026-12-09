@@ -10,7 +10,7 @@ Run on 9 December 2026 in this workspace: headless Chromium through Playwright 1
 | Automated checks (`tests/run_tests.py`) | **87 of 87 pass** |
 | axe-core 4 (390 px and 1440 px) | No violations |
 | Lighthouse 12, mobile profile (simulated throttling) | Performance 99 · Accessibility 100 · Best Practices 100 · SEO 63 |
-| Lighthouse metrics | FCP 1.5 s · LCP 2.1 s · TBT 60 ms · CLS 0.001 |
+| Lighthouse metrics | FCP 1.3 s · LCP 2.0 s · TBT 60 ms · CLS 0 |
 
 **SEO 63 is expected.** The only failing SEO audit is "Page is blocked from indexing", which is the `noindex` tag the brief requires for a fictional demo. The remaining Lighthouse suggestions (text compression, cache lifetimes) come from Python's test server. Cloudflare Pages handles both automatically.
 
@@ -22,6 +22,15 @@ Run on 9 December 2026 in this workspace: headless Chromium through Playwright 1
 4. **Image weight.** Lighthouse showed the photos were bigger than needed on phones. I added 800 px and 600 px versions (`srcset`) and shrank the two detail photos. LCP went from 2.7 s to 2.1 s.
 5. **Missing favicon.** It caused a 404 console error. I added an inline SVG icon.
 6. **Test-only issue.** Playwright's click couldn't wait for the page to settle while CSS smooth scrolling was on. The test now scrolls instantly before clicking. Real taps were never affected.
+
+## Second round (after your review)
+
+Changes: Gloock wordmark and headings; the menu as a printed card; a shorter hero with two buttons; one Visit link in the header; a sharp wide interior photo; the owners section merged into the footer; less text and more space.
+
+7. **Hero button cut off at large window sizes.** The frame had a fixed height, and tall text pushed **View the menu** out of it. The frame now uses `min-height`. New check: "1440px: hero buttons sit fully inside the photo frame".
+8. **Space link test.** The section now opens with the wide photo, so the test checks the section's top edge instead of its heading.
+
+All 87 checks pass again. The visual review at 1600×920 (your window size), 1440, 768, 390 and 360 px was done from screenshots.
 
 ## Not run
 
@@ -63,6 +72,7 @@ Run on 9 December 2026 in this workspace: headless Chromium through Playwright 1
 | Pass | 1440px: menu names and prices fit, none overlap |
 | Pass | 1440px: menu text is at least 15px |
 | Pass | 1440px: tap targets at least 40px tall (links inside sentences excepted) |
+| Pass | 1440px: hero buttons sit fully inside the photo frame |
 | Pass | 390px: every # link has a target |
 | Pass | 390px: 'View the menu' jumps to the menu |
 | Pass | 390px: 'coffee' link reaches its heading |
@@ -81,7 +91,6 @@ Run on 9 December 2026 in this workspace: headless Chromium through Playwright 1
 | Pass | 1440px: 'food' link reaches its heading |
 | Pass | 1440px: header link 'Menu' works |
 | Pass | 1440px: header link 'Space' works |
-| Pass | 1440px: header link 'Visit' works |
 | Pass | 1440px: 'Visit us' button jumps to Visit |
 | Pass | Each unique price is written once in the HTML |
 | Pass | Favourite captions contain no typed prices |
