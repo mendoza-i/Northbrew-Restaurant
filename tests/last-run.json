@@ -1,0 +1,437 @@
+[
+ {
+  "test": "360px: no horizontal overflow",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "360px: every photo loads",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "360px: no console errors or failed requests",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "360px: menu names and prices fit, none overlap",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "360px: menu text is at least 15px",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "360px: tap targets at least 40px tall (links inside sentences excepted)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "360x640: 'View the menu' visible without scrolling",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: no horizontal overflow",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "390px: every photo loads",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "390px: no console errors or failed requests",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "390px: menu names and prices fit, none overlap",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "390px: menu text is at least 15px",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "390px: tap targets at least 40px tall (links inside sentences excepted)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "390x844: 'View the menu' visible without scrolling",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "768px: no horizontal overflow",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "768px: every photo loads",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "768px: no console errors or failed requests",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "768px: menu names and prices fit, none overlap",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "768px: menu text is at least 15px",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "768px: tap targets at least 40px tall (links inside sentences excepted)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "1440px: no horizontal overflow",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "1440px: every photo loads",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "1440px: no console errors or failed requests",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "1440px: menu names and prices fit, none overlap",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "1440px: menu text is at least 15px",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "1440px: tap targets at least 40px tall (links inside sentences excepted)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "390px: every # link has a target",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "390px: 'View the menu' jumps to the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: 'coffee' link reaches its heading",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: 'non-coffee' link reaches its heading",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: 'food' link reaches its heading",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: sticky menu tab 'coffee' shows its heading below the tab bar",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: sticky menu tab 'non-coffee' shows its heading below the tab bar",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: sticky menu tab 'food' shows its heading below the tab bar",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: header link 'Menu' works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: header link 'Space' works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: header link 'Visit' works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "1440px: every # link has a target",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "1440px: 'View the menu' jumps to the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "1440px: 'coffee' link reaches its heading",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "1440px: 'non-coffee' link reaches its heading",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "1440px: 'food' link reaches its heading",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "1440px: header link 'Menu' works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "1440px: header link 'Space' works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "1440px: header link 'Visit' works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "1440px: 'Visit us' button jumps to Visit",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Each unique price is written once in the HTML",
+  "pass": true,
+  "detail": "{}"
+ },
+ {
+  "test": "Favourite captions contain no typed prices",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Starting prices are computed from the menu",
+  "pass": true,
+  "detail": "{'coffee': 'from \u20b195', 'non-coffee': 'from \u20b1145', 'food': 'from \u20b1110'}"
+ },
+ {
+  "test": "Favourites match their menu items",
+  "pass": true,
+  "detail": "[[True, True], [True, True]]"
+ },
+ {
+  "test": "Changing one menu price updates the favourite and 'from' price",
+  "pass": true,
+  "detail": "\u20b1125 / from \u20b1125"
+ },
+ {
+  "test": "No 'open now' style label",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'add to cart' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'order now' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'checkout' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'book a table' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'reserve a table' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'allergen-free' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'allergy-safe' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'gluten-free' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No 'testimonial' on the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "noindex is set",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Concept notice is in the footer",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No form posts anywhere",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Demo: Get directions explains there's no real location",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Demo: no map or Messenger links exist",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Demo: question panel says nothing is sent",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Demo: Copy message gives feedback (copied, or select-and-copy fallback)",
+  "pass": true,
+  "detail": "Your browser blocked copying. The text is selected, so press Ctrl+C or long-press to copy."
+ },
+ {
+  "test": "Live: valid values become real links",
+  "pass": true,
+  "detail": "['https://maps.example.test/northbrew', 'https://m.example.test/northbrew', 'tel:+639000000000']"
+ },
+ {
+  "test": "Live: demo panels are gone",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Live: phone number is also shown as text",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Live with missing values: no buttons shown (fails closed)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "Live with unsafe values: no buttons shown (fails closed)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "Live with only a map link: only Get directions shows",
+  "pass": true,
+  "detail": "['Get directions']"
+ },
+ {
+  "test": "No JS: full menu is visible",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No JS: 'View the menu' still jumps to the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No JS: Get directions explanation still opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No JS: favourites still name and link their items",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Keyboard: first Tab reaches 'Skip to the menu'",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Keyboard: skip link moves to the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Keyboard: all 38 focused controls show a visible outline",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "Reduced motion: smooth scrolling is off",
+  "pass": true,
+  "detail": "auto"
+ },
+ {
+  "test": "Every photo has descriptive alt text",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "Below-the-fold photos are lazy-loaded",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Every photo has width and height (no layout shift)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "axe-core at 390px: no violations",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "axe-core at 1440px: no violations",
+  "pass": true,
+  "detail": "[]"
+ }
+]
