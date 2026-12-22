@@ -39,6 +39,7 @@ WCAG AA asks for 4.5:1 for normal text. Every text pair above passes.
 | Corners | `--r-photo` 3px for photos, `--r-control` 8px for buttons and panels |
 | Name and price row | Name on the left, price on the right. Used for categories, favourites and the menu. |
 | Menu card | Double border, dotted lines, tinted brown shadow |
+| Chat helper | Brown header, paper body, and prices set like the menu card. On phones the button hides while menu prices pass under it. |
 | Question row | Native `<details>`, so it works without JavaScript |
 
-Movement only answers a tap: buttons press in and arrows turn, in 140 to 200ms. All of it stops when the visitor has reduced motion turned on.
+Movement only answers the visitor: buttons press in, arrows turn and the chat slides open, in 140 to 200ms. All of it stops when the visitor has reduced motion turned on.

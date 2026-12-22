@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northbrew Café, Baguio: menu, prices and hours (concept)</title>
-<meta name="claude:search" content="A one-page website concept for a fictional specialty café in Baguio City called Northbrew. Visitors read a printed-style menu card with peso prices, see house favourites and the café space, check opening hours, read common questions and get directions. Warm editorial look in espresso brown and oat cream with large photos.">
+<meta name="claude:search" content="A one-page website concept for a fictional specialty café in Baguio City called Northbrew. Visitors read a printed-style menu card with peso prices, see house favourites and the café space, check opening hours, read common questions, ask a small chat helper and get directions. Warm editorial look in espresso brown and oat cream with large photos.">
 <meta name="description" content="Northbrew is a fictional specialty café website concept for Baguio City: a readable menu with peso prices, opening hours and directions, built for phones.">
 <!-- Portfolio concept: keep it out of search results. Remove only for an approved real client site. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2B1D18">
 <!-- LINK PREVIEW: what Facebook and Messenger show when someone shares the link.
-     The image needs a full web address, so once the site is online, replace YOUR-SITE
-     in the line below and remove the comment marks around it.
-<meta property="og:image" content="https://YOUR-SITE/assets/photos/share.jpg">
--->
+     For another café, change the web address in these three lines. -->
+<link rel="canonical" href="https://northbrewrestaurant.vercel.app/">
+<meta property="og:url" content="https://northbrewrestaurant.vercel.app/">
+<meta property="og:image" content="https://northbrewrestaurant.vercel.app/assets/photos/share.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_PH">
 <meta property="og:title" content="Northbrew Café, Baguio City (website concept)">
@@ -31,6 +31,7 @@
     MENU          every item, description and price (the only place prices live)
     HOURS         opening hours table
     QUESTIONS     the answers customers ask for most
+    CHAT HELPER   the round button; it answers from the menu, hours and questions
     LINK PREVIEW  the picture and text shown when the link is shared
     PHOTOS        image files are in assets/photos/
 -->
@@ -181,6 +182,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
 .from-name{font:400 26px/1 var(--display);white-space:nowrap}
 @media (min-width:720px) and (max-width:899px){.from-name{font-size:22px}}
 .from-price{color:var(--ink-2);font-size:16px}
+@media (max-width:719px){.from a{justify-content:flex-start;gap:14px}}  /* keeps the right edge clear for the chat button */
 @media (min-width:720px){.from{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;border-top:0}.from a{border-top:1px solid var(--rule)}}
 </style>
 <nav class="wrap" aria-label="Menu categories">
@@ -433,18 +435,19 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
     </div>
 
     <!-- QUESTIONS: what customers message to ask. For a real client, replace every
-         answer with one the owner has confirmed, then delete the "faq-note" line. -->
+         answer with one the owner has confirmed, then delete the "faq-note" line.
+         data-words: other words people use for it, so the chat helper finds the answer. -->
     <div class="faq">
       <div>
         <h3>Before you come</h3>
         <p class="faq-note">Sample answers for this concept. A real café's owner confirms each one.</p>
       </div>
       <div class="faq-list">
-        <details><summary>How can I pay?</summary><p>Cash or GCash, at the counter.</p></details>
-        <details><summary>Is there Wi-Fi and somewhere to charge?</summary><p>Yes. The Wi-Fi is free, and there are sockets along the long tables.</p></details>
-        <details><summary>Can we come as a group?</summary><p>Yes. The long tables suit groups of up to eight. Message us first for Saturdays and Sundays, when it's busiest.</p></details>
-        <details><summary>Do you have non-dairy milk?</summary><p>Yes, oat milk works in any latte. If you have an allergy, tell us before you order.</p></details>
-        <details><summary>Can I bring my dog?</summary><p>Yes, on a leash.</p></details>
+        <details data-words="pay payment gcash cash card maya bayad magbayad"><summary>How can I pay?</summary><p>Cash or GCash, at the counter.</p></details>
+        <details data-words="wifi internet charge charging socket outlet plug laptop work study saksakan"><summary>Is there Wi-Fi and somewhere to charge?</summary><p>Yes. The Wi-Fi is free, and there are sockets along the long tables.</p></details>
+        <details data-words="group table reserve reservation book booking party birthday people seats tao grupo upuan"><summary>Can we come as a group?</summary><p>Yes. The long tables suit groups of up to eight. Message us first for Saturdays and Sundays, when it's busiest.</p></details>
+        <details data-words="milk dairy oat soy almond lactose vegan gatas"><summary>Do you have non-dairy milk?</summary><p>Yes, oat milk works in any latte. If you have an allergy, tell us before you order.</p></details>
+        <details data-words="dog dogs pet pets cat aso pusa"><summary>Can I bring my dog?</summary><p>Yes, on a leash.</p></details>
       </div>
     </div>
   </div>
@@ -477,7 +480,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
 .maker-copy{display:inline-flex;align-items:center;gap:14px}
 .maker-email{color:var(--cream)}
 .foot .copy-status{color:var(--cream-2);margin:0;flex-basis:100%}
-.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:20px 32px;border-top:1px solid var(--rule-dark);font-size:15px;color:var(--cream-2)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:20px 104px;border-top:1px solid var(--rule-dark);font-size:15px;color:var(--cream-2)}
 .foot-bottom p{margin:0;max-width:52rem}
 .foot-bottom a{display:inline-flex;align-items:center;min-height:40px;color:var(--cream-2)}
 @media (min-width:720px){
@@ -550,6 +553,82 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
   </div>
 </footer>
 
+<!-- ============ CHAT HELPER ============
+  A round button that opens a small chat. It is NOT artificial intelligence: it matches
+  the visitor's words to the MENU, HOURS and QUESTIONS on this page, so its answers
+  always agree with the page. Nothing typed here is sent or saved.
+  It stays hidden when JavaScript is off. -->
+<style>
+.chat-open{position:fixed;right:20px;bottom:20px;z-index:30;display:grid;place-items:center;width:60px;height:60px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 8px 24px rgba(43,29,24,.28);transition:transform .16s ease-out,background-color .2s,opacity .2s,visibility .2s}
+.chat-open:hover{background:#fff;transform:translateY(-2px)}
+.chat-open:active{transform:scale(.96)}
+.chat-open:focus-visible{border-radius:50%;box-shadow:0 0 0 3px var(--paper),0 8px 24px rgba(43,29,24,.28)}
+.chat-open svg{width:32px;height:32px}
+.chat{position:fixed;right:20px;bottom:20px;z-index:31;display:flex;flex-direction:column;width:min(384px,calc(100vw - 24px));height:min(600px,calc(100vh - 40px));height:min(600px,calc(100svh - 40px));background:var(--paper);border:1px solid var(--ink);border-radius:var(--r-control);overflow:hidden;box-shadow:0 24px 60px rgba(43,29,24,.38);animation:chat-in .2s cubic-bezier(.2,.8,.3,1)}
+.chat[hidden],.chat-open[hidden]{display:none}
+@keyframes chat-in{from{opacity:0;transform:translateY(12px)}}
+.chat-head{--focus:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 10px 14px 20px;background:var(--ink);color:var(--cream)}
+.chat-head h2{font-size:24px}
+.chat-head p{margin:4px 0 0;font-size:15px;line-height:1.35;color:var(--cream-2)}
+.chat-close{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-control);background:none;color:inherit;cursor:pointer}
+.chat-close:hover{background:var(--hover)}
+.chat-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:20px;font-size:16px;line-height:1.5}
+.chat-log:focus-visible{outline-offset:-3px}
+.said{margin:0 0 18px;overflow-wrap:anywhere}
+.said p{margin:0}
+.said.you{width:fit-content;max-width:85%;margin-left:auto;padding:9px 14px;border-radius:var(--r-control);background:var(--ink);color:var(--cream)}
+.said ul{list-style:none;margin:8px 0 0;padding:0}
+.said li{display:flex;align-items:baseline;padding:4px 0}
+.said li::before{content:"";order:1;flex:1;min-width:14px;margin:0 8px;border-bottom:2px dotted #B9A894;transform:translateY(-4px)}
+.said li .price{order:2;font-weight:500}
+.said a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:4px}
+.chat-tips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.chat-tips button{min-height:44px;padding:8px 14px;border:1px solid var(--ink-2);border-radius:var(--r-control);background:none;color:var(--ink);font:500 15px/1.2 var(--sans);cursor:pointer}
+.chat-tips button:hover{background:var(--oat)}
+.chat-ask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--rule)}
+.chat-ask input{flex:1;min-height:48px;padding:0 14px;border:1px solid var(--ink-2);border-radius:var(--r-control);background:#fff;color:var(--ink);font:16px/1.4 var(--sans)}
+.chat-ask .btn{min-height:48px;padding:10px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:719px){
+  .chat-open.away{opacity:0;visibility:hidden}  /* steps aside so it never covers a menu price */
+}
+@media (max-width:519px){
+  .chat-open{right:14px;bottom:14px;width:56px;height:56px}
+  .chat{right:12px;bottom:12px;height:min(600px,calc(100vh - 24px));height:min(600px,calc(100svh - 24px))}
+}
+</style>
+<aside aria-label="Chat helper">
+  <button class="chat-open" type="button" aria-label="Ask Northbrew a question" aria-haspopup="dialog" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M8.6 16.4H3.2l1.5-2.6a6.6 6.6 0 1 1 11-6.1"/>
+      <path d="M20 17.6l1.2 2.4h-5a4.6 4.6 0 1 1 3.8-2.4z" fill="currentColor"/>
+    </svg>
+  </button>
+  <div class="chat" role="dialog" aria-labelledby="chat-title" hidden>
+    <div class="chat-head">
+      <div>
+        <h2 id="chat-title">Ask Northbrew</h2>
+        <p>Automatic answers from this page</p>
+      </div>
+      <button class="chat-close" type="button" aria-label="Close chat">
+        <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </div>
+    <div class="chat-log" role="log" aria-label="Conversation" tabindex="0"></div>
+    <div class="chat-tips">
+      <button type="button">Show the menu</button>
+      <button type="button">Hours today</button>
+      <button type="button">Where are you?</button>
+      <button type="button">How can I pay?</button>
+    </div>
+    <div class="chat-ask">
+      <label class="sr" for="chat-input">Your question</label>
+      <input id="chat-input" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Try “how much is matcha”">
+      <button class="btn" type="button">Send</button>
+    </div>
+  </div>
+</aside>
+
 <script>
 {
   /* ---------- 1. Read the MENU once: names and prices ---------- */
@@ -558,6 +637,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
     const id = li.id.replace(/^item-/, '');
     const priceText = li.querySelector('.price').textContent;
     items[id] = {
+      id,
+      desc: li.querySelector('.item-desc').textContent,
       name: li.querySelector('.item-name').textContent,
       priceText,
       price: Number(priceText.replace(/[^0-9.]/g, '')),
@@ -619,11 +700,16 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
       else tab.removeAttribute('aria-current');
     }
   };
+  /* The chat button sits near the bottom edge. Hide it there while menu prices pass under it. */
+  const clearPrices = () => {
+    const prices = document.querySelector('.menu-cols').getBoundingClientRect();
+    document.querySelector('.chat-open').classList.toggle('away', prices.top < innerHeight - 14 && prices.bottom > innerHeight - 74);
+  };
   let waiting = false;
   addEventListener('scroll', () => {
     if (waiting) return;
     waiting = true;                       /* at most one update per screen refresh */
-    requestAnimationFrame(() => { waiting = false; markTab(); });
+    requestAnimationFrame(() => { waiting = false; markTab(); clearPrices(); });
   }, { passive: true });
   markTab();
 
@@ -654,6 +740,141 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
     }
     if (!actions.children.length) actions.hidden = true; /* fail closed: no dead buttons */
   }
+
+  /* ---------- 8. CHAT HELPER: matches words to what is already on this page ---------- */
+  const $ = sel => document.querySelector(sel);
+  const chat = $('.chat'), opener = $('.chat-open'), log = $('.chat-log'), input = $('#chat-input');
+
+  /* "Wi-Fi?" becomes ["wifi"], "Purée" becomes ["puree"] */
+  const words = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’-]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  const has = (asked, list) => list.split(' ').some(w => asked.includes(w));
+
+  const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const hoursOn = day => {
+    const row = [...document.querySelectorAll('.hours [data-days]')].find(r => r.dataset.days.split(' ').includes(String(day)));
+    return row ? row.querySelector('td').textContent : null;
+  };
+  const list = found => found.map(i => [i.name, i.priceText]);
+  const all = Object.values(items);
+
+  /* Returns { text, rows, link }. The first rule that fits wins, so safety comes first. */
+  const answer = question => {
+    const asked = words(question);
+
+    if (has(asked, 'allergy allergies allergic allergen allergens gluten celiac nut nuts peanut peanuts ingredients'))
+      return { text: 'Please ask our team before you order. I can only read this page, so I can\'t confirm what\'s safe for an allergy.', link: ['#visit', 'How to reach us'] };
+
+    /* "under 150" or "budget 150" */
+    const amount = Number((question.replace(/,/g, '').match(/\d+/) || [])[0]);
+    if (amount && has(asked, 'under below budget less within pesos php kasya')) {
+      const found = all.filter(i => i.price <= amount).sort((a, b) => a.price - b.price);
+      return found.length ? { text: `For ${peso(amount)} or less:`, rows: list(found) }
+        : { text: `Nothing on the menu is ${peso(amount)} or less.`, link: ['#menu', 'See the full menu'] };
+    }
+
+    /* A dish by name: every word that appears in a dish name counts */
+    const dishWords = new Set(all.flatMap(i => words(i.name)).filter(w => !['house', 'milk', 'hot'].includes(w)));
+    const wanted = asked.map(w => w.replace(/s$/, '')).filter(w => dishWords.has(w));
+    if (wanted.length) {
+      const score = i => wanted.filter(w => words(i.name).includes(w)).length + (words(i.name).every(w => asked.includes(w)) ? 1 : 0);
+      const best = Math.max(...all.map(score));
+      const found = all.filter(i => score(i) === best);
+      return { text: found.length === 1 ? found[0].desc : 'Here\'s what matches:', rows: list(found), link: ['#item-' + found[0].id, 'See it on the menu'] };
+    }
+
+    /* In Tagalog "bukas" means both open and tomorrow, so it takes two to mean tomorrow. */
+    const day = has(asked, 'tomorrow') || asked.filter(w => w === 'bukas').length > 1 ? (Number(today) + 1) % 7
+      : has(asked, 'today ngayon now') ? Number(today)
+      : DAYS.findIndex(d => asked.some(w => w.length > 2 && (w === d || w === d + 's' || w === d.slice(0, 3))));
+    const aboutHours = has(asked, 'open opening close closing closed hours hour time oras anong bukas sarado');
+
+    /* The questions and answers from the page */
+    const faq = [...document.querySelectorAll('.faq-list details')].find(d => has(asked, d.dataset.words));
+    if (faq) return { text: faq.querySelector('p').textContent, link: ['#visit', 'Hours and directions'] };
+
+    if (day >= 0 || aboutHours) {
+      if (day >= 0 && hoursOn(day)) {
+        const name = DAYS[day][0].toUpperCase() + DAYS[day].slice(1);
+        return { text: `${name}: ${hoursOn(day)}.` };
+      }
+      return { text: 'Our opening hours:', rows: [...document.querySelectorAll('.hours tr')].map(r => [r.querySelector('th').firstChild.textContent, r.querySelector('td').textContent]) };
+    }
+
+    if (has(asked, 'where location address directions map find saan nasaan'))
+      return { text: $('.where').textContent.trim() + '.', link: ['#visit', 'Get directions'] };
+
+    if (has(asked, 'ai robot bot human person real chatbot'))
+      return { text: 'I\'m a simple automatic helper, not a person or an AI. I look up answers on this page.', link: ['#visit', 'Ask the café instead'] };
+
+    if (has(asked, 'website developer built builder ian'))
+      return { text: 'This website is a concept by Ian Mendoza, a web developer in Baguio. He builds menu websites for local businesses.', link: ['#owners', 'Contact Ian'] };
+
+    if (has(asked, 'cheap cheapest mura pinakamura')) {
+      const low = Math.min(...all.map(i => i.price));
+      return { text: 'Our lowest price:', rows: list(all.filter(i => i.price === low)) };
+    }
+    const food = has(asked, 'food eat snack snacks pastry pastries bread meal pagkain kain');
+    const nonCoffee = has(asked, 'noncoffee') || (has(asked, 'no non without') && has(asked, 'coffee caffeine'));
+    const coffee = has(asked, 'coffee coffees kape');
+    const category = food ? 'food' : nonCoffee ? 'non-coffee' : coffee ? 'coffee' : null;
+    if (category) return { text: $('#menu-' + category).textContent + ':', rows: list(all.filter(i => i.category === category)), link: ['#menu-' + category, 'See it on the menu'] };
+    if (has(asked, 'menu price prices magkano much cost drink drinks inumin sell serve'))
+      return { text: 'Here\'s the whole menu:', rows: list(all), link: ['#menu', 'See the full menu'] };
+
+    if (has(asked, 'thanks thank salamat ty')) return { text: 'You\'re welcome. Enjoy your coffee.' };
+    if (has(asked, 'hi hello hey kumusta musta')) return { text: 'Hello! Ask me about the menu, prices, hours or how to find us.' };
+    return { text: 'I don\'t have an answer for that. I can help with the menu, prices, hours, location, payment, Wi-Fi, groups, milk and pets.', link: ['#visit', 'Ask the café instead'] };
+  };
+
+  /* Everything is added as plain text, never as HTML, so typed code can't run. */
+  const say = (who, { text, rows, link }) => {
+    const box = document.createElement('div');
+    box.className = 'said ' + who;
+    const p = document.createElement('p');
+    p.textContent = text; box.append(p);
+    if (rows) {
+      const ul = document.createElement('ul');
+      for (const [name, value] of rows) {
+        const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+        a.textContent = name; b.textContent = value; b.className = 'price';
+        li.append(a, ' ', b); ul.append(li);
+      }
+      box.append(ul);
+    }
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link[0]; a.textContent = link[1];
+      a.addEventListener('click', () => closeChat(false));
+      box.append(a);
+    }
+    log.append(box);
+    return box;
+  };
+  const ask = question => {
+    if (!question.trim()) { input.focus(); return; }
+    const mine = say('you', { text: question.trim() });
+    say('cafe', answer(question));
+    input.value = '';
+    log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 16;
+  };
+  const closeChat = (refocus = true) => {
+    chat.hidden = true; opener.hidden = false;
+    if (refocus) opener.focus();
+  };
+
+  opener.hidden = false;
+  opener.addEventListener('click', () => {
+    if (!log.children.length) say('cafe', { text: 'Hello! Ask me about the menu, prices, hours or how to find us. I\'m an automatic helper, not a person, and nothing you type is sent or saved.' + (config.mode === 'live' ? '' : ' Northbrew is a concept, so these are sample answers.') });
+    chat.hidden = false; opener.hidden = true;
+    /* On a touch screen, focusing the box would pop the keyboard over the chat. */
+    (matchMedia('(pointer:fine)').matches ? input : log).focus();
+  });
+  $('.chat-close').addEventListener('click', () => closeChat());
+  $('.chat-ask .btn').addEventListener('click', () => ask(input.value));
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) ask(input.value); });
+  $('.chat-tips').addEventListener('click', e => { if (e.target.closest('button')) ask(e.target.textContent); });
+  chat.addEventListener('keydown', e => { if (e.key === 'Escape') closeChat(); });
 }
 </script>
 </body>

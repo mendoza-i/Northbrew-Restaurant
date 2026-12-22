@@ -11,13 +11,14 @@ What each feature should do. Everything under "Works now" is covered by `tests/r
 | Check a favourite | Tap its name | That item highlighted in the menu |
 | Know the hours | Go to Visit | A table with today's row marked |
 | Get a quick answer | Tap a question | The answer opens below it |
+| Ask a question | Tap the round chat button | An automatic answer from the page, or a link to ask the café |
 | Find or contact the café | Tap **Get directions** or **Ask a question** | Demo: a note explaining it. Live: a real link. |
 | Print the menu | Press Ctrl+P | One A4 page with only the menu |
 | Contact Ian | Tap **Email Ian** or **Copy** | An email draft, or a "Copied" message |
 
 ## Not built
 
-Online ordering, payments, bookings, a contact form, visitor statistics and an admin page.
+AI chat (the helper matches words), online ordering, payments, bookings, a contact form, visitor statistics and an admin page.
 
 ## Not tested
 

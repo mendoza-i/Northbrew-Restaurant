@@ -6,7 +6,7 @@
 
 > Northbrew is a **fictional café** made to show what I can build. The menu, prices, hours and answers are samples. No client or results are claimed.
 
-<!-- Once the site is online, add the link here: **[See the live site](https://…)** -->
+**[See the live site](https://northbrewrestaurant.vercel.app/)**
 
 ## The problem
 
@@ -21,8 +21,9 @@ Many local cafés keep their menu as photos on Facebook. Customers have to pinch
 | Opening hours, with today's row marked | The menu also prints as a one-page A4 card with the same prices |
 | Directions, Messenger and call buttons | A button appears only when its details are filled in, so none lead nowhere |
 | Quick answers: payment, Wi-Fi, groups, pets | Fewer repeat questions to answer by message |
+| A chat helper that answers "magkano ang latte?" day or night | No monthly fee, and it always quotes the price on your menu |
 
-![Three phone screens: the homepage, the menu with prices, and the opening hours](docs/images/phone.jpg)
+![Three phone screens: the homepage, the menu with prices, and the chat helper answering a price question](docs/images/phone.jpg)
 
 ## Want one for your café or restaurant?
 
@@ -47,11 +48,11 @@ python3 -m http.server 8000      # then open http://localhost:8000
 
 | Checked on 23 December 2026 | Result |
 |---|---|
-| Automated browser checks | 120 of 120 pass |
+| Automated browser checks | 144 of 144 pass |
 | Accessibility scan (axe-core) | No violations |
-| Lighthouse, mobile | Performance 99–100, Accessibility 100, Best Practices 100 |
+| Lighthouse, mobile | Performance 99, Accessibility 100, Best Practices 100 |
 
-Tested in desktop Chromium only. Real phones, Safari, Firefox and screen readers haven't been tested yet. Lighthouse SEO is 63 on purpose: this demo is hidden from Google with a `noindex` tag, which comes off for a real client.
+Tested in desktop Chromium only. Real phones, Safari, Firefox and screen readers haven't been tested yet. Lighthouse SEO is 66 on purpose: this demo is hidden from Google with a `noindex` tag, which comes off for a real client.
 
 | Read this | For |
 |---|---|

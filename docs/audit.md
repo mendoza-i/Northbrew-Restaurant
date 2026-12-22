@@ -7,6 +7,7 @@ Reviewed from the source code and from desktop and phone screenshots. This is a 
 | Issue | Why it matters | Priority | Impact | Difficulty |
 |---|---|---|---|---|
 | On desktop, the headline and intro text ran across the barista's face | It's the first thing a visitor sees, and it hid the warmest part of the photo | High | High | Medium |
+| The new chat button covered the "from ₱110" price on phones | A help button shouldn't hide the thing people came for | High | Medium | Easy |
 | No link preview tags or picture | The site is meant to be shared on Facebook, where a bare link gets ignored | High | High | Easy |
 | Common questions (payment, Wi-Fi, groups) weren't answered | Answering repeat questions is the reason the site exists | High | High | Easy |
 | The menu ended with no next step | Someone who has just chosen a drink needs to know when and where | High | Medium | Easy |
@@ -22,11 +23,10 @@ Reviewed from the source code and from desktop and phone screenshots. This is a 
 
 | Issue | Why it matters | Priority | What it needs |
 |---|---|---|---|
-| Link preview picture isn't switched on | It needs the site's full web address | High | The live URL |
 | Photos are template stock, and their photographers aren't confirmed | They can't be used for a paying client | High | The client's own photos |
 | Not tested on a real phone, Safari or Firefox | Emulation misses real problems | High | 10 minutes with a phone |
 | No structured data for Google | It helps a real café's hours and location appear in search | Medium | A real client. It would be false for a fictional café |
 
 ## Security check
 
-No passwords or keys, no third-party scripts, no tracking and no forms that send data. Live links must start with `https://` and are added as elements, not raw HTML. This was a read of the code, not a full security audit.
+The chat helper adds typed text as plain text, never as HTML, and sends nothing. No passwords or keys, no third-party scripts, no tracking and no forms that send data. Live links must start with `https://` and are added as elements, not raw HTML. This was a read of the code, not a full security audit.

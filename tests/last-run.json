@@ -580,12 +580,122 @@
   "detail": ""
  },
  {
-  "test": "Link preview: no placeholder address is live",
+  "test": "Link preview: the picture has a full https address",
+  "pass": true,
+  "detail": "https://northbrewrestaurant.vercel.app/assets/photos/share.jpg"
+ },
+ {
+  "test": "No third-party scripts, styles or images",
   "pass": true,
   "detail": ""
  },
  {
-  "test": "No third-party scripts, styles or images",
+  "test": "Chat: says it's automatic and that answers are samples",
+  "pass": true,
+  "detail": "Hello! Ask me about the menu, prices, hours or how to find us. I'm an automatic helper, not a person, and nothing you type is sent or saved. Northbrew is a concept, so these are sample answers."
+ },
+ {
+  "test": "Chat: 'how much is matcha?' gets the right answer",
+  "pass": true,
+  "detail": "Stone-ground matcha and milk. Matcha Latte \u20b1170 See it on the menu"
+ },
+ {
+  "test": "Chat: 'latte' gets the right answer",
+  "pass": true,
+  "detail": "Here's what matches: House Latte \u20b1155 Spanish Latte \u20b1165 Matcha Latte \u20b1170 See it on the menu"
+ },
+ {
+  "test": "Chat: 'magkano ang croissant' gets the right answer",
+  "pass": true,
+  "detail": "Baked each morning. Butter Croissant \u20b1110 See it on the menu"
+ },
+ {
+  "test": "Chat: 'under 150' gets the right answer",
+  "pass": true,
+  "detail": "For \u20b1150 or less: Espresso \u20b195 Butter Croissant \u20b1110 Americano \u20b1120 Hot Chocolate \u20b1145"
+ },
+ {
+  "test": "Chat: 'open on sunday?' gets the right answer",
+  "pass": true,
+  "detail": "Sunday: 9 AM \u2013 8 PM."
+ },
+ {
+  "test": "Chat: 'what time do you close' gets the right answer",
+  "pass": true,
+  "detail": "Our opening hours: Monday to Thursday 9 AM \u2013 7 PM Friday to Sunday 9 AM \u2013 8 PM"
+ },
+ {
+  "test": "Chat: 'saan kayo' gets the right answer",
+  "pass": true,
+  "detail": "Around the corner from Session Road, Baguio City. Get directions"
+ },
+ {
+  "test": "Chat: 'do you take GCash?' gets the right answer",
+  "pass": true,
+  "detail": "Cash or GCash, at the counter. Hours and directions"
+ },
+ {
+  "test": "Chat: 'is there wi-fi' gets the right answer",
+  "pass": true,
+  "detail": "Yes. The Wi-Fi is free, and there are sockets along the long tables. Hours and directions"
+ },
+ {
+  "test": "Chat: 'I have a nut allergy, is the latte ok?' gets the right answer",
+  "pass": true,
+  "detail": "Please ask our team before you order. I can only read this page, so I can't confirm what's safe for an allergy. How to reach us"
+ },
+ {
+  "test": "Chat: 'are you an AI?' gets the right answer",
+  "pass": true,
+  "detail": "I'm a simple automatic helper, not a person or an AI. I look up answers on this page. Ask the caf\u00e9 instead"
+ },
+ {
+  "test": "Chat: 'what's the weather' gets the right answer",
+  "pass": true,
+  "detail": "I don't have an answer for that. I can help with the menu, prices, hours, location, payment, Wi-Fi, groups, milk and pets. Ask the caf\u00e9 instead"
+ },
+ {
+  "test": "Chat: typed code is shown as text, never run",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "Chat: nothing typed is sent anywhere",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "Chat: Escape closes it and returns focus to the button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Chat: a changed menu price changes its answer",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "360px: chat button never covers a price",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "360px: open chat fits the screen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: chat button never covers a price",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "390px: open chat fits the screen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No JS: the chat button stays hidden",
   "pass": true,
   "detail": ""
  },
@@ -595,7 +705,17 @@
   "detail": "[]"
  },
  {
+  "test": "axe-core at 390px with the chat open: no violations",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
   "test": "axe-core at 1440px: no violations",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "axe-core at 1440px with the chat open: no violations",
   "pass": true,
   "detail": "[]"
  }

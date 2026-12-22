@@ -5,8 +5,8 @@ Reviewed 23 December 2026 in Chromium, from desktop and phone screenshots plus t
 | # | Check | Status | Reason |
 |---|---|---|---|
 | 1 | Fewer alignment lines | Applied | One left edge and one three-column grid. Tested at 1440px. |
-| 2 | Meta tags and preview image | Partly applied | Title, description and share picture are ready. The picture's address needs the live URL. |
-| 3 | 24 fps or more | Not verified | Only tiny button and arrow movements exist. Frame rate wasn't measured. |
+| 2 | Meta tags and preview image | Applied | Title, description and share picture use the live address. How Facebook shows it wasn't checked. |
+| 3 | 24 fps or more | Not verified | Only small button, arrow and chat-opening movements exist. Frame rate wasn't measured. |
 | 4 | Shades in the same hue | Applied | Brown and oat family, with one terracotta accent |
 | 5 | Buttons on one line | Applied | They sit side by side when there's room and wrap when there isn't |
 | 6 | Eased gradients | Applied | The hero photo fades through nine stops |

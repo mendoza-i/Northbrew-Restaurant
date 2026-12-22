@@ -43,13 +43,25 @@ Open the page and press **Ctrl+P** (Cmd+P on a Mac). Only the menu card prints, 
 
 ### The link preview (Facebook and Messenger)
 
-Search for **LINK PREVIEW** near the top of `index.html`. Once the site has a real address:
+Search for **LINK PREVIEW** near the top of `index.html`. The address `https://northbrewrestaurant.vercel.app/` appears in three lines there. If the site moves, or you reuse it for a client, change all three.
 
-1. Replace `YOUR-SITE` with that address.
-2. Remove the `<!--` and `-->` around the line.
-3. Paste your link into Facebook's Sharing Debugger to check it.
+After uploading, paste your link into Facebook's Sharing Debugger to check it. The picture is `assets/photos/share.jpg`, 1200×630. Make a new one for each client.
 
-The picture is `assets/photos/share.jpg`, 1200×630. Make a new one for each client.
+### The chat helper
+
+The round button opens a small chat. **It isn't artificial intelligence.** It looks for words it knows, then reads the answer from the menu, hours table and questions on the page. So when you change a price, the chat changes too.
+
+To teach it a new answer, add a question in the **QUESTIONS** section and list the words people might use:
+
+```html
+<details data-words="parking park car sasakyan"><summary>Is there parking?</summary><p>The answer goes here.</p></details>
+```
+
+- Write the words in lower case, without hyphens or accents.
+- Allergy questions always get "ask our team", because a wrong answer could hurt someone. Keep that rule.
+- To remove the chat, delete the CHAT HELPER block, script part 8 and the `clearPrices` lines in part 6.
+
+**Upgrading to real AI later:** that needs a small server function (Vercel has these) to hold the AI service's secret key, plus a spending limit, and it costs money per message. Never put the key in `index.html`: anyone can read it there.
 
 ### A photo
 
@@ -99,7 +111,9 @@ Before a paid launch, tap every live button on a real phone with the owner prese
 - **Photos at their natural shape.** The interior photo is 1900×710. Cropping it to a square and stretching it made it blurry, so desktop now shows it wide, and phones get a separate sharp crop.
 - **Fonts.** Gloock for the name and headings (a heavy, warm serif that reads like a café sign) and Instrument Sans for everything else.
 
-## Deploy (only after you approve)
+## Deploy
+
+The live copy is on Vercel: https://northbrewrestaurant.vercel.app/. If the Vercel project is connected to the GitHub repo, each push updates it. The steps below are for Cloudflare Pages, as an alternative.
 
 Cloudflare Pages, free tier:
 

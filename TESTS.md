@@ -7,12 +7,12 @@ Run on 23 December 2026: headless Chromium through Playwright, served with `pyth
 
 | Check | Result |
 |---|---|
-| Automated checks (`tests/run_tests.py`) | **120 of 120 pass** |
-| axe-core 4 (390 px and 1440 px, with every panel open) | No violations |
-| Lighthouse 12, mobile profile, two runs | Performance 99 and 100 · Accessibility 100 · Best Practices 100 · SEO 63 |
-| Lighthouse metrics | FCP 1.4 s · LCP 1.5–2.0 s · TBT 10–50 ms · CLS 0 |
+| Automated checks (`tests/run_tests.py`) | **144 of 144 pass** |
+| axe-core 4 (390 px and 1440 px, with every panel open, then again with the chat open) | No violations |
+| Lighthouse 12, mobile profile, two runs | Performance 99 · Accessibility 100 · Best Practices 100 · SEO 66 |
+| Lighthouse metrics | FCP 1.3 s · LCP 1.8–2.0 s · TBT 0 ms · CLS 0 |
 
-**SEO 63 is expected.** The only failing SEO audit is "Page is blocked from indexing", which is the `noindex` tag a fictional demo needs.
+**SEO 66 is expected.** The only failing SEO audit is "Page is blocked from indexing", which is the `noindex` tag a fictional demo needs.
 
 ## Bugs that testing caught and fixed
 
@@ -40,6 +40,14 @@ The first 87 checks are all still here. 33 were added, and three were adjusted: 
 
 9. **Content width.** The new check "Content never gets narrower on a wider screen" failed on its first run (1116 px, then 1096 px). The side padding is now capped, and the check passes.
 10. **Printing.** The menu first spilled onto a second page. It's now one A4 page and holds up to 14 items, with checks for both.
+
+## Fourth round (23 December 2026)
+
+Changes: chat helper, and the link preview switched on with the live address. 24 checks were added.
+
+11. **Chat button over a price.** On phones it covered "from ₱110". Those prices now sit beside their names, and the button hides while menu prices pass under it. A check scrolls the whole page to confirm.
+12. **A wrong test, not a wrong page.** "No third-party scripts, styles or images" flagged the page's own canonical link, which loads nothing. The check now ignores only that link.
+13. **One check replaced.** "No placeholder address is live" became "The picture has a full https address", now that the real address is known.
 
 ## Not run
 
@@ -171,9 +179,33 @@ The first 87 checks are all still here. 33 were added, and three were adjusted: 
 | Pass | Link preview: og:type is set |
 | Pass | Link preview: og:image:alt is set |
 | Pass | Link preview: the share image file exists |
-| Pass | Link preview: no placeholder address is live |
+| Pass | Link preview: the picture has a full https address |
 | Pass | No third-party scripts, styles or images |
+| Pass | Chat: says it's automatic and that answers are samples |
+| Pass | Chat: 'how much is matcha?' gets the right answer |
+| Pass | Chat: 'latte' gets the right answer |
+| Pass | Chat: 'magkano ang croissant' gets the right answer |
+| Pass | Chat: 'under 150' gets the right answer |
+| Pass | Chat: 'open on sunday?' gets the right answer |
+| Pass | Chat: 'what time do you close' gets the right answer |
+| Pass | Chat: 'saan kayo' gets the right answer |
+| Pass | Chat: 'do you take GCash?' gets the right answer |
+| Pass | Chat: 'is there wi-fi' gets the right answer |
+| Pass | Chat: 'I have a nut allergy, is the latte ok?' gets the right answer |
+| Pass | Chat: 'are you an AI?' gets the right answer |
+| Pass | Chat: 'what's the weather' gets the right answer |
+| Pass | Chat: typed code is shown as text, never run |
+| Pass | Chat: nothing typed is sent anywhere |
+| Pass | Chat: Escape closes it and returns focus to the button |
+| Pass | Chat: a changed menu price changes its answer |
+| Pass | 360px: chat button never covers a price |
+| Pass | 360px: open chat fits the screen |
+| Pass | 390px: chat button never covers a price |
+| Pass | 390px: open chat fits the screen |
+| Pass | No JS: the chat button stays hidden |
 | Pass | axe-core at 390px: no violations |
+| Pass | axe-core at 390px with the chat open: no violations |
 | Pass | axe-core at 1440px: no violations |
+| Pass | axe-core at 1440px with the chat open: no violations |
 
 To reproduce: see "Run the tests" in docs/editing-guide.md. Full-page screenshots are in `tests/screenshots/`.

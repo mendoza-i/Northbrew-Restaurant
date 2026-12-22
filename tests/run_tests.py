@@ -291,8 +291,56 @@ async def main():
         check("Link preview: the share image file exists", (HERE.parent / "assets/photos/share.jpg").exists())
         live = re.sub(r"<!--.*?-->", "", SRC, flags=re.S)
         og = re.search(r'property="og:image" content="([^"]*)"', live)
-        check("Link preview: no placeholder address is live", og is None or (og[1].startswith("https://") and "YOUR-SITE" not in og[1]))
-        check("No third-party scripts, styles or images", not re.search(r'<(script|link|img|iframe)[^>]+(src|href)="(https?:)?//', live))
+        check("Link preview: the picture has a full https address", og is not None and og[1].startswith("https://") and og[1].endswith("/assets/photos/share.jpg"), og and og[1])
+        check("No third-party scripts, styles or images", not re.search(r'<(script|link|img|iframe)[^>]+(src|href)="(https?:)?//',
+              live.replace('<link rel="canonical" href="https://', "")))  # canonical only names this page; nothing loads
+
+        # ---------- Chat helper ----------
+        async def ask(pg, text):
+            await pg.fill("#chat-input", text); await pg.press("#chat-input", "Enter")
+            return " ".join((await pg.locator(".said").last.inner_text()).split())
+        ctx, pg = await page_with(b, 1440, 900)
+        sent = []
+        pg.on("request", lambda r: sent.append(r.url))
+        await pg.click(".chat-open"); await pg.wait_for_timeout(300)
+        hello = await pg.locator(".said").first.inner_text()
+        check("Chat: says it's automatic and that answers are samples", "automatic helper" in hello and "sample answers" in hello, hello)
+        for q, want in [("how much is matcha?", ["Matcha Latte", "₱170"]), ("latte", ["House Latte", "Spanish Latte", "Matcha Latte"]),
+                        ("magkano ang croissant", ["Butter Croissant", "₱110"]), ("under 150", ["Espresso", "Americano", "Butter Croissant", "Hot Chocolate"]),
+                        ("open on sunday?", ["Sunday: 9 AM – 8 PM"]), ("what time do you close", ["Monday to Thursday", "Friday to Sunday"]),
+                        ("saan kayo", ["Session Road"]), ("do you take GCash?", ["GCash"]), ("is there wi-fi", ["Wi-Fi is free"]),
+                        ("I have a nut allergy, is the latte ok?", ["ask our team before you order"]), ("are you an AI?", ["not a person or an AI"]),
+                        ("what's the weather", ["I don't have an answer"])]:
+            got = await ask(pg, q)
+            check(f"Chat: '{q}' gets the right answer", all(w in got for w in want), got)
+        await ask(pg, "<img src=x onerror=alert(1)>")
+        check("Chat: typed code is shown as text, never run", await pg.evaluate("document.querySelectorAll('.chat-log img').length") == 0 and not pg.errors, pg.errors)
+        check("Chat: nothing typed is sent anywhere", not [u for u in sent if "/assets/" not in u], sent)
+        await pg.keyboard.press("Escape")
+        check("Chat: Escape closes it and returns focus to the button", not await pg.is_visible(".chat") and await pg.evaluate("document.activeElement.classList.contains('chat-open')"))
+        await ctx.close()
+        ctx, pg = await page_with(b, 1440, 900, html=SRC.replace('<span class="price">₱170</span>', '<span class="price">₱199</span>'))
+        await pg.click(".chat-open")
+        check("Chat: a changed menu price changes its answer", "₱199" in await ask(pg, "matcha"))
+        await ctx.close()
+        for w, h in [(360, 640), (390, 844)]:
+            ctx, pg = await page_with(b, w, h)
+            await pg.add_style_tag(content="html{scroll-behavior:auto!important}")
+            covered = await pg.evaluate("""(async()=>{const bad=[],b=document.querySelector('.chat-open');
+                for(let y=0;y<document.documentElement.scrollHeight;y+=60){scrollTo(0,y);await new Promise(r=>setTimeout(r,40));
+                    if(b.classList.contains('away'))continue; const r=b.getBoundingClientRect();
+                    for(const p of document.querySelectorAll('.item .price,.from-price')){const q=p.getBoundingClientRect();
+                        if(q.right>r.left&&q.left<r.right&&q.bottom>r.top&&q.top<r.bottom)bad.push(p.textContent+'@'+y)}}
+                return bad})()""")
+            check(f"{w}px: chat button never covers a price", not covered, covered)
+            await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(400)
+            await pg.click(".chat-open"); await pg.wait_for_timeout(300)
+            fits = await pg.evaluate("(()=>{const r=document.querySelector('.chat').getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()")
+            check(f"{w}px: open chat fits the screen", fits)
+            await ctx.close()
+        ctx, pg = await page_with(b, 390, 844, js=False)
+        check("No JS: the chat button stays hidden", not await pg.is_visible(".chat-open"))
+        await ctx.close()
 
         # ---------- axe-core accessibility scan ----------
         if AXE.exists():
@@ -303,6 +351,10 @@ async def main():
                 res = await pg.evaluate("axe.run(document,{resultTypes:['violations']})")
                 v = [f"{x['id']} ({len(x['nodes'])})" for x in res["violations"]]
                 check(f"axe-core at {w}px: no violations", not v, v)
+                await pg.click(".chat-open"); await pg.click(".chat-tips button"); await pg.wait_for_timeout(300)
+                res = await pg.evaluate("axe.run(document,{resultTypes:['violations']})")
+                v = [f"{x['id']} ({len(x['nodes'])})" for x in res["violations"]]
+                check(f"axe-core at {w}px with the chat open: no violations", not v, v)
                 await ctx.close()
         else:
             print("SKIP axe-core (not installed)")
