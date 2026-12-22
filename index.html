@@ -1,14 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-PH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northbrew Café — website concept</title>
-<meta name="claude:search" content="A one-page website concept for a fictional specialty café in Baguio City called Northbrew. Visitors read a printed-style menu card with peso prices, see house favourites and the café space, check opening hours and get directions. Warm editorial look in espresso brown and oat cream with large photos.">
+<title>Northbrew Café, Baguio: menu, prices and hours (concept)</title>
+<meta name="claude:search" content="A one-page website concept for a fictional specialty café in Baguio City called Northbrew. Visitors read a printed-style menu card with peso prices, see house favourites and the café space, check opening hours, read common questions and get directions. Warm editorial look in espresso brown and oat cream with large photos.">
 <meta name="description" content="Northbrew is a fictional specialty café website concept for Baguio City: a readable menu with peso prices, opening hours and directions, built for phones.">
 <!-- Portfolio concept: keep it out of search results. Remove only for an approved real client site. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2B1D18">
+<!-- LINK PREVIEW: what Facebook and Messenger show when someone shares the link.
+     The image needs a full web address, so once the site is online, replace YOUR-SITE
+     in the line below and remove the comment marks around it.
+<meta property="og:image" content="https://YOUR-SITE/assets/photos/share.jpg">
+-->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_PH">
+<meta property="og:title" content="Northbrew Café, Baguio City (website concept)">
+<meta property="og:description" content="The full menu with peso prices, opening hours and directions, on one page.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A smiling barista behind the counter, beside the name Northbrew">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232B1D18%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23F3ECDF%22%3EN%3C/text%3E%3C/svg%3E">
 <!--
   NORTHBREW CAFÉ — single-page website concept
@@ -17,6 +30,8 @@
     SITE CONFIG   demo or live mode, map link, Messenger, phone
     MENU          every item, description and price (the only place prices live)
     HOURS         opening hours table
+    QUESTIONS     the answers customers ask for most
+    LINK PREVIEW  the picture and text shown when the link is shared
     PHOTOS        image files are in assets/photos/
 -->
 
@@ -42,7 +57,8 @@
   PICTURE real photographs of the counter, the food and the room
   COLOUR  oat cream ground, espresso brown for ink, the menu table and the footer
   TYPE    Gloock for the name and headings, Instrument Sans for everything else
-  LAYOUT  framed photo hero on desktop, photo-then-text on phones, generous space
+  LAYOUT  everything starts on one left edge: logo, headline, section titles
+          full-width photo hero, photo-then-text on phones, generous space
 */
 :root{
   color-scheme:light;
@@ -52,8 +68,11 @@
   --cream:#F3ECDF; --cream-2:#CDBBA6; --rule-dark:#4A3A33;
   --display:'Gloock',Georgia,'Times New Roman',serif;
   --sans:'Peso','Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --wrap:1240px; --pad:max(5vw,20px);
-  --space:clamp(80px,11vw,152px);
+  --wrap:1240px; --pad:clamp(20px,5vw,62px);  /* capped, so wide screens never squeeze the page */
+  --space:clamp(72px,9vw,128px);              /* gap above and below each section */
+  --r-photo:3px; --r-control:8px;             /* corners: photos, then buttons and panels */
+  --focus:var(--terra);
+  --hover:#45302A;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -63,11 +82,11 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.005em}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
 .price{font-variant-numeric:tabular-nums;white-space:nowrap}
-:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:8px;z-index:20}
 .skip:focus{top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);font:500 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .14s cubic-bezier(.3,1.4,.6,1),background-color .2s}
-.btn:hover{background:#45302A}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:var(--r-control);border:1px solid var(--ink);background:var(--ink);color:var(--cream);font:500 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .14s cubic-bezier(.3,1.4,.6,1),background-color .2s}
+.btn:hover{background:var(--hover)}
 .btn:active{transform:scale(.97)}
 .btn.line{background:transparent;color:var(--ink)}
 .btn.line:hover{background:rgba(43,29,24,.06)}
@@ -91,7 +110,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
 .nav{display:flex;align-items:center;gap:6px}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px;text-decoration:none}
 .nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
-.nav .btn{min-height:46px;padding:10px 22px;margin-left:12px;color:var(--cream)}
+.nav .btn{min-height:46px;padding:10px 22px;margin-left:12px}
 .nav-visit{display:none!important}
 @media (max-width:719px){
   .top{min-height:68px}
@@ -107,50 +126,49 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
     <a href="#menu">Menu</a>
     <a href="#space">Space</a>
     <a class="nav-visit" href="#visit">Visit</a>
-    <a class="btn" href="#visit">Visit us</a>
+    <a class="btn line" href="#visit">Visit us</a>
   </nav>
 </header>
 
 <main>
 <!-- ============ HERO ============
   Phones: photo on top, text below.
-  Desktop (900px and up): framed photo with the text over its darker left side.
-  The frame grows with its text, so nothing can be cut off. -->
+  Desktop (900px and up): the photo sits on the right and melts into the brown,
+  so the headline never covers the barista. The text starts on the logo's left edge.
+  The band grows with its text, so nothing can be cut off. -->
 <style>
-.hero-frame{display:grid}
-.hero-photo{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:62% 40%;border-radius:4px}
-.hero-text{padding:28px 0 0}
+.hero-photo{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:62% 40%}
+.hero-text{padding-top:28px}
 .hero h1{font-size:clamp(42px,11.5vw,60px)}
 .hero .ln{display:block}
 .hero-lede{margin:16px 0 28px;max-width:30rem;color:var(--ink-2)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 @media (min-width:900px){
-  .hero-frame{border-radius:18px;overflow:hidden;background:var(--ink);min-height:clamp(560px,78vh,760px)}
-  .hero-frame>*{grid-area:1/1}
-  .hero-photo{height:100%;aspect-ratio:auto;border-radius:0;object-position:65% 38%}
-  .hero-scrim{background:linear-gradient(90deg,rgba(27,17,13,.85) 0%,rgba(27,17,13,.6) 40%,rgba(27,17,13,.05) 75%,rgba(27,17,13,0) 100%)}
-  .hero-text{align-self:center;padding:clamp(48px,6vw,96px);max-width:760px;color:var(--cream)}
-  .hero h1{font-size:clamp(60px,5.6vw,88px)}
-  .hero .ln{display:block;white-space:nowrap}
-  .hero-lede{color:#E6DACB;font-size:19px;margin:24px 0 40px}
+  .hero{--focus:var(--cream);display:grid;background:var(--ink);min-height:clamp(540px,76vh,760px);min-height:clamp(540px,76svh,760px)}
+  .hero>*{grid-area:1/1}
+  .hero-photo{justify-self:end;width:66%;height:100%;aspect-ratio:auto;object-position:0% 22%;
+    /* eased fade: many small stops, so there's no visible band */
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.03) 6%,rgba(0,0,0,.12) 13%,rgba(0,0,0,.28) 20%,rgba(0,0,0,.5) 27%,rgba(0,0,0,.72) 34%,rgba(0,0,0,.89) 41%,rgba(0,0,0,.97) 47%,#000 53%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.03) 6%,rgba(0,0,0,.12) 13%,rgba(0,0,0,.28) 20%,rgba(0,0,0,.5) 27%,rgba(0,0,0,.72) 34%,rgba(0,0,0,.89) 41%,rgba(0,0,0,.97) 47%,#000 53%)}
+  .hero-text{position:relative;width:100%;align-self:center;padding-block:72px;color:var(--cream)}
+  .hero h1{font-size:clamp(54px,5.8vw,84px)}
+  .hero .ln{white-space:nowrap}
+  .hero-lede{color:#E6DACB;font-size:19px;margin:24px 0 36px;max-width:23rem}
   .hero .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
   .hero .btn:hover{background:#fff}
   .hero .btn.line{background:transparent;color:var(--cream);border-color:rgba(243,236,223,.7)}
   .hero .btn.line:hover{background:rgba(243,236,223,.12)}
 }
 </style>
-<section class="wrap hero" aria-labelledby="hero-title">
-  <div class="hero-frame">
-    <img class="hero-photo" src="assets/photos/hero-counter.webp" srcset="assets/photos/hero-counter-800.webp 800w, assets/photos/hero-counter.webp 1500w" sizes="(min-width: 1240px) 1140px, 92vw" width="1500" height="1000" fetchpriority="high"
-      alt="A smiling barista in a mustard beanie works the espresso machine behind a wooden counter">
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-text">
-      <h1 id="hero-title"><span class="ln">Good coffee.</span> <span class="ln">Slow mornings.</span></h1>
-      <p class="hero-lede">Specialty coffee and fresh pastries, a short walk from Session Road.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#menu">View the menu</a>
-        <a class="btn line" href="#visit">Find us</a>
-      </div>
+<section class="hero hero-frame" aria-labelledby="hero-title">
+  <img class="hero-photo" src="assets/photos/hero-counter.webp" srcset="assets/photos/hero-counter-800.webp 800w, assets/photos/hero-counter.webp 1500w" sizes="(min-width: 900px) 74vw, 100vw" width="1500" height="1000" fetchpriority="high"
+    alt="A smiling barista in a mustard beanie works the espresso machine behind a wooden counter">
+  <div class="wrap hero-text">
+    <h1 id="hero-title"><span class="ln">Good coffee.</span> <span class="ln">Slow mornings.</span></h1>
+    <p class="hero-lede">Specialty coffee and fresh pastries, a short walk from Session Road.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#menu">View the menu</a>
+      <a class="btn line" href="#visit">Find us</a>
     </div>
   </div>
 </section>
@@ -158,11 +176,12 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
 <!-- Starting prices per category. JavaScript fills "from ₱…" by reading the MENU below. -->
 <style>
 .from{display:grid;margin-top:40px;border-top:1px solid var(--rule)}
-.from a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:60px;padding:16px 2px;border-bottom:1px solid var(--rule);text-decoration:none}
+.from a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:60px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none}
 .from a:hover .from-name{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.from-name{font:400 26px/1 var(--display)}
+.from-name{font:400 26px/1 var(--display);white-space:nowrap}
+@media (min-width:720px) and (max-width:899px){.from-name{font-size:22px}}
 .from-price{color:var(--ink-2);font-size:16px}
-@media (min-width:720px){.from{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;border-top:0}.from a{border-top:1px solid var(--rule)}}
+@media (min-width:720px){.from{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;border-top:0}.from a{border-top:1px solid var(--rule)}}
 </style>
 <nav class="wrap" aria-label="Menu categories">
   <div class="from">
@@ -177,26 +196,24 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
   from the MENU, so you never type a price twice. -->
 <style>
 .favs{padding-block:var(--space)}
-.favs-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 16px;align-items:start}
-.favs h2{font-size:clamp(38px,6vw,60px);grid-column:1/-1}
+.favs h2{font-size:clamp(38px,6vw,60px)}
+/* Desktop columns are 15:8, which gives the wide and the tall photo the same height. */
+.favs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,40px)}
 .fav{margin:0}
-.fav img{width:100%;object-fit:cover;border-radius:3px;aspect-ratio:4/5}
-.fav-b{margin-top:64px}
-.fav figcaption{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;margin-top:6px}
-.fav-name{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
-.fav-name:hover{text-decoration:underline;text-underline-offset:4px}
+.fav img{width:100%;object-fit:cover;border-radius:var(--r-photo);aspect-ratio:4/5}
+.fav figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:12px;margin-top:8px}
+.fav-name{display:inline-flex;align-items:center;min-height:44px;font:400 clamp(20px,2.2vw,26px)/1.1 var(--display);text-decoration:none}
+.fav-name:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .fav-price{color:var(--ink-2)}
-@media (min-width:900px){
-  .favs-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:80px}
-  .favs h2{grid-column:2;grid-row:1;align-self:end;margin-bottom:8px}
-  .fav-a{grid-column:1;grid-row:1/span 2}
+@media (max-width:719px){.fav figcaption{display:block}.fav-name{display:flex}}
+@media (min-width:720px){
+  .favs-grid{grid-template-columns:minmax(0,15fr) minmax(0,8fr);gap:32px}
   .fav-a img{aspect-ratio:3/2}
-  .fav-b{grid-column:2;grid-row:2;margin-top:0;max-width:400px}
 }
 </style>
 <section class="wrap favs" aria-labelledby="favs-title">
+  <h2 id="favs-title">House favourites</h2>
   <div class="favs-grid">
-    <h2 id="favs-title">House favourites</h2>
     <figure class="fav fav-a">
       <img src="assets/photos/favourite-croissant.webp" width="900" height="600" loading="lazy"
         alt="A golden butter croissant on a small wooden tray, held up against blurred greenery">
@@ -220,8 +237,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
 .menu-tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:4px;background:var(--ink);margin:0 calc(var(--pad)*-1) 20px;padding:4px var(--pad)}
 .menu-tabs a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;color:var(--cream-2);text-decoration:none;font-weight:500;white-space:nowrap}
 .menu-tabs a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:6px}
-.menu-tabs :focus-visible{outline-color:var(--cream)}
-.card{background:var(--paper);color:var(--ink);max-width:1120px;margin-inline:auto;padding:clamp(40px,6vw,88px) clamp(22px,5vw,80px);border:1px solid var(--ink);box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px var(--ink),0 24px 60px rgba(0,0,0,.35)}
+.menu-tabs a[aria-current]{color:var(--cream);box-shadow:inset 0 -2px 0 var(--cream)}
+.menu-tabs{--focus:var(--cream)}
+.card{background:var(--paper);color:var(--ink);max-width:1120px;margin-inline:auto;padding:clamp(40px,6vw,88px) clamp(22px,5vw,80px);border:1px solid var(--ink);box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px var(--ink),0 24px 60px rgba(18,9,5,.5)}
 .card-head{text-align:center}
 .card h2{font-size:clamp(48px,7vw,76px)}
 .card-sub{margin:12px 0 0;color:var(--ink-2);font-size:15px}
@@ -235,7 +253,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
 .item .price{grid-area:price;font-size:18px;font-weight:500}
 .item-desc{grid-area:desc;margin-top:2px;font-size:15px;color:var(--ink-2)}
 .item:target{background:#F1E6D4;box-shadow:-12px 0 0 #F1E6D4,12px 0 0 #F1E6D4}
-.card-foot{text-align:center;margin:clamp(36px,4vw,56px) 0 0;font-size:15px;color:var(--ink-2)}
+.card-foot{text-align:center;margin-top:clamp(36px,4vw,56px)}
+.card-foot p{margin:0 0 20px;font-size:15px;color:var(--ink-2)}
+.print-only{display:none}
 @media (min-width:900px){
   .menu-tabs{display:none}
   .menu-cols{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px}
@@ -252,6 +272,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
     </nav>
     <div class="card">
       <div class="card-head">
+        <p class="print-only" aria-hidden="true">Northbrew</p>
         <h2 id="menu-title">Menu</h2>
         <p class="card-sub">Prices in Philippine pesos</p>
       </div>
@@ -282,7 +303,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
           </ul>
         </div>
       </div>
-      <p class="card-foot">Ask our team about ingredients and allergens.</p>
+      <div class="card-foot">
+        <p>Ask our team about ingredients and allergens.</p>
+        <a class="btn" href="#visit">See hours and directions</a>
+      </div>
     </div>
   </div>
 </section>
@@ -291,22 +315,22 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
   The wide photo is shown at its natural shape on desktop, so it stays sharp. -->
 <style>
 .space{padding-block:var(--space)}
-.space-wide{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.space-wide{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-photo)}
 .space-row{display:grid;gap:32px;margin-top:40px}
 .space h2{font-size:clamp(38px,6vw,60px)}
 .space p{color:var(--ink-2);max-width:26rem;margin:16px 0 0}
 .space-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.space-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
-.space-pair img+img{margin-top:40px}
+.space-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-photo)}
 @media (min-width:900px){
   .space-wide{aspect-ratio:1900/710}
-  .space-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:80px;margin-top:64px;align-items:start}
+  .space-row{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:32px;align-items:center}
+  .space-pair{grid-column:span 2;gap:32px}
 }
 </style>
 <section class="wrap space" id="space" aria-labelledby="space-title">
   <picture>
     <source media="(min-width: 900px)" srcset="assets/photos/space-interior.webp" width="1900" height="710">
-    <img class="space-wide" src="assets/photos/space-interior-phone.webp" width="900" height="600" loading="lazy"
+    <img class="space-wide" src="assets/photos/space-interior-phone.webp" srcset="assets/photos/space-interior-600.webp 600w, assets/photos/space-interior-phone.webp 900w" sizes="92vw" width="900" height="600" loading="lazy"
       alt="Looking down into a busy café with a long bar, leather sofas and a black-and-white checked floor">
   </picture>
   <div class="space-row">
@@ -331,23 +355,42 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
 .visit h2{font-size:clamp(44px,7vw,72px)}
 .visit-grid{display:grid;gap:48px;margin-top:48px}
 .visit h3{font:500 15px/1.4 var(--sans);color:var(--ink-2);margin:0 0 12px}
-.hours{border-collapse:collapse;width:100%;max-width:380px;font-size:18px}
+.hours{border-collapse:collapse;width:100%;font-size:18px}
 .hours th,.hours td{padding:12px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
-.hours td{text-align:right}
+.hours td{text-align:right;padding-left:12px}
 .where{font:400 28px/1.2 var(--display);margin:0;max-width:15em;text-wrap:balance}
+.hours tr.today th,.hours tr.today td{font-weight:500}
+.hours td{vertical-align:top}
+.today-tag{display:block;font-size:15px;color:var(--terra)}
 .actions{display:grid;gap:12px;align-content:start;justify-items:start}
-.act{width:100%;max-width:340px}
+.act{width:100%}
 .act summary{list-style:none}
 .act summary::-webkit-details-marker{display:none}
 .act summary.btn{width:100%}
-.act-panel{margin-top:10px;padding:18px;border:1px solid var(--rule);border-radius:8px;background:#fff;font-size:15px}
+.act-panel{margin-top:10px;padding:18px;border:1px solid var(--rule);border-radius:var(--r-control);background:#fff;font-size:15px}
 .act-panel p{margin:0 0 10px}
 .act-panel p:last-child{margin-bottom:0}
 .act-panel textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--rule);border-radius:6px;font:16px/1.5 var(--sans);color:var(--ink);background:var(--paper);resize:vertical}
 .act-panel .btn{min-height:44px;padding:10px 16px;font-size:15px;margin-top:8px}
-.copy-status{display:block;margin-top:8px;font-size:14px;color:var(--ink-2)}
+.copy-status{display:block;margin-top:8px;font-size:15px;color:var(--ink-2)}
 .phone-text{font-size:15px;color:var(--ink-2);margin:0}
-@media (min-width:900px){.visit-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:64px}}
+/* QUESTIONS */
+.faq{display:grid;gap:24px;margin-top:clamp(64px,7vw,96px)}
+.visit .faq h3{font:400 clamp(30px,3.4vw,40px)/1.1 var(--display);color:var(--ink);margin:0}
+.faq-note{margin:12px 0 0;font-size:15px;color:var(--ink-2);max-width:20rem}
+.faq-list{border-top:1px solid var(--rule)}
+.faq-list details{border-bottom:1px solid var(--rule)}
+.faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-size:18px;font-weight:500;cursor:pointer;list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 5px 0 0;border:solid var(--ink-2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.faq-list [open] summary::after{margin-top:5px;transform:rotate(225deg)}
+.faq-list summary:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.faq-list p{margin:0;padding:0 40px 20px 0;color:var(--ink-2);max-width:36rem}
+@media (min-width:900px){
+  .visit-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+  .faq{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+  .faq-list{grid-column:span 2}
+}
 </style>
 <section class="visit" id="visit" aria-labelledby="visit-title">
   <div class="wrap">
@@ -355,11 +398,12 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
     <div class="visit-grid">
       <div>
         <h3>Opening hours</h3>
-        <!-- HOURS: change the times here and in the footer. -->
+        <!-- HOURS: change the times here and in the footer.
+             data-days says which days a row covers: 0 is Sunday, 1 is Monday … 6 is Saturday. -->
         <table class="hours">
           <tbody>
-            <tr><th scope="row">Monday to Thursday</th><td class="price">9 AM – 7 PM</td></tr>
-            <tr><th scope="row">Friday to Sunday</th><td class="price">9 AM – 8 PM</td></tr>
+            <tr data-days="1 2 3 4"><th scope="row">Monday to Thursday</th><td class="price">9 AM – 7 PM</td></tr>
+            <tr data-days="5 6 0"><th scope="row">Friday to Sunday</th><td class="price">9 AM – 8 PM</td></tr>
           </tbody>
         </table>
       </div>
@@ -380,11 +424,27 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
           <div class="act-panel">
             <p>Write your question, then copy it. <strong>This page doesn't send anything.</strong> On a client's website, this opens their Messenger or phone.</p>
             <label for="ask-text" class="copy-status" style="margin:0 0 6px">Your message</label>
-            <textarea id="ask-text">Hi Northbrew! We're a group of 6 coming on Saturday afternoon. Do you have a table for us, and do you have dairy-free milk?</textarea>
+            <textarea id="ask-text">Hi Northbrew! We're a group of 6 coming on Saturday afternoon. Do you have a table for us?</textarea>
             <button class="btn" type="button" data-copy="#ask-text">Copy message</button>
             <span class="copy-status" role="status" aria-live="polite"></span>
           </div>
         </details>
+      </div>
+    </div>
+
+    <!-- QUESTIONS: what customers message to ask. For a real client, replace every
+         answer with one the owner has confirmed, then delete the "faq-note" line. -->
+    <div class="faq">
+      <div>
+        <h3>Before you come</h3>
+        <p class="faq-note">Sample answers for this concept. A real café's owner confirms each one.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>How can I pay?</summary><p>Cash or GCash, at the counter.</p></details>
+        <details><summary>Is there Wi-Fi and somewhere to charge?</summary><p>Yes. The Wi-Fi is free, and there are sockets along the long tables.</p></details>
+        <details><summary>Can we come as a group?</summary><p>Yes. The long tables suit groups of up to eight. Message us first for Saturdays and Sundays, when it's busiest.</p></details>
+        <details><summary>Do you have non-dairy milk?</summary><p>Yes, oat milk works in any latte. If you have an allergy, tell us before you order.</p></details>
+        <details><summary>Can I bring my dog?</summary><p>Yes, on a leash.</p></details>
       </div>
     </div>
   </div>
@@ -395,33 +455,62 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
   One footer: the café's links and hours, then Ian's credit and contact,
   then the concept notice. Same colours throughout. -->
 <style>
-.foot{background:var(--ink);color:var(--cream-2);font-size:16px}
+.foot{--focus:var(--cream);background:var(--ink);color:var(--cream-2);font-size:16px}
 .foot a{color:var(--cream);text-decoration:none}
-.foot :focus-visible{outline-color:var(--cream)}
-.foot-grid{display:grid;gap:40px;padding-block:72px 56px}
+.foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px;padding-block:72px 56px}
+.foot-brand{grid-column:1/-1}
 .foot .logo{color:var(--cream);font-size:36px;padding:0}
 .foot-brand p{margin:14px 0 0}
-.foot h2{font:500 14px/1.4 var(--sans);color:var(--cream-2);margin:0 0 12px}
+.foot h2{font:500 15px/1.4 var(--sans);color:var(--cream-2);margin:0 0 12px}
 .foot ul{list-style:none;margin:0;padding:0}
 .foot li a{display:inline-flex;align-items:center;min-height:40px}
 .foot li a:hover,.foot-bottom a:hover{text-decoration:underline;text-underline-offset:4px}
-.foot-hours{margin:0;color:var(--cream);line-height:1.9}
+.foot-hours{margin:0;color:var(--cream);line-height:40px}
 .foot-maker{display:grid;gap:20px;padding-block:36px;border-top:1px solid var(--rule-dark)}
 .foot-maker p{margin:0;max-width:34rem}
-.foot-maker strong{color:var(--cream);font-weight:500}
+.foot .foot-maker h2{font:400 clamp(26px,2.6vw,32px)/1.15 var(--display);color:var(--cream);margin:0 0 10px}
 .maker-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .foot .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .foot .btn:hover{background:#fff}
 .foot .btn.line{background:transparent;color:var(--cream);border-color:rgba(243,236,223,.45);min-height:44px;padding:10px 16px;font-size:15px}
 .foot .btn.line:hover{background:rgba(243,236,223,.1)}
+.maker-copy{display:inline-flex;align-items:center;gap:14px}
 .maker-email{color:var(--cream)}
 .foot .copy-status{color:var(--cream-2);margin:0;flex-basis:100%}
-.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:20px 32px;border-top:1px solid var(--rule-dark);font-size:13px;color:#B8A691}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:20px 32px;border-top:1px solid var(--rule-dark);font-size:15px;color:var(--cream-2)}
 .foot-bottom p{margin:0;max-width:52rem}
 .foot-bottom a{display:inline-flex;align-items:center;min-height:40px;color:var(--cream-2)}
 @media (min-width:720px){
-  .foot-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
-  .foot-maker{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .foot-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+  .foot-brand{grid-column:auto}
+  .foot-maker{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:32px}
+  .maker-actions{justify-content:flex-end}
+  .foot .copy-status{text-align:right}
+}
+</style>
+<!-- PRINT: Ctrl+P (or Cmd+P) prints only the menu card, on one A4 page,
+     so the table menu and the website always show the same prices. -->
+<style>
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12pt}
+  body>*:not(main),main>*:not(.menu),.menu-tabs,.card-foot .btn{display:none!important}
+  .menu{background:none;padding:0}
+  .menu .wrap{max-width:none;padding:0}
+  .card{max-width:none;min-height:264mm;display:flex;flex-direction:column;justify-content:space-between;padding:9mm 24mm 7mm;box-shadow:none;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-3mm}
+  .print-only{display:block;font:400 15pt/1 var(--display);margin:0 0 4mm}
+  .card h2{font-size:34pt}
+  .menu-cols{display:block;width:100%;max-width:none;margin-top:4mm}
+  .menu-cols>div{break-inside:avoid;margin-bottom:4.5mm}
+  .menu h3{font-size:17pt;margin-bottom:1.5mm}
+  .menu h3::after{margin-top:1.5mm}
+  .item{padding:.8mm 0;line-height:1.25}
+  .item-desc{margin-top:0}
+  .item:target{background:none;box-shadow:none}
+  .item-name,.item .price{font-size:12.5pt}
+  .item-desc,.card-foot p,.card-sub{font-size:10.5pt}
+  .card-sub{margin-top:1.5mm}
+  .card-foot{margin-top:2mm}.card-foot p{margin:0}
 }
 </style>
 <footer class="foot">
@@ -437,16 +526,19 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
       </div>
       <div>
         <h2>Hours</h2>
-        <p class="foot-hours">Mon–Thu · 9 AM–7 PM<br>Fri–Sun · 9 AM–8 PM</p>
+        <p class="foot-hours">Mon–Thu, 9 AM – 7 PM<br>Fri–Sun, 9 AM – 8 PM</p>
       </div>
     </div>
 
     <div class="foot-maker" id="owners">
-      <p><strong>Own a café or restaurant?</strong> This website is a concept by Ian Mendoza, a web developer in Baguio. I build menu websites like this one for local businesses.</p>
+      <div>
+        <h2>Own a café or restaurant?</h2>
+        <p>I'm Ian Mendoza, a web developer in Baguio. I build menu websites like this one for local businesses.</p>
+      </div>
       <div class="maker-actions">
         <a class="btn" href="mailto:ianmendoza590@gmail.com?subject=Website%20for%20my%20caf%C3%A9">Email Ian</a>
-        <span class="maker-email">ianmendoza590@gmail.com</span>
-        <button class="btn line" type="button" data-copy-text="ianmendoza590@gmail.com">Copy</button>
+        <span class="maker-copy"><span class="maker-email">ianmendoza590@gmail.com</span>
+        <button class="btn line" type="button" data-copy-text="ianmendoza590@gmail.com" aria-label="Copy email address">Copy</button></span>
         <span class="copy-status" role="status" aria-live="polite"></span>
       </div>
     </div>
@@ -494,7 +586,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
     if (!btn) return;
     const field = btn.dataset.copy ? document.querySelector(btn.dataset.copy) : null;
     const text = field ? field.value : btn.dataset.copyText;
-    const status = btn.parentElement.querySelector('.copy-status');
+    const status = btn.closest('.maker-actions, .act-panel').querySelector('[role=status]');
     try {
       await navigator.clipboard.writeText(text);
       status.textContent = 'Copied.';
@@ -504,7 +596,38 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;te
     }
   });
 
-  /* ---------- 5. SITE CONFIG: demo or live mode ---------- */
+  /* ---------- 5. Mark today's row in the hours table (Philippine time) ---------- */
+  const dayName = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', weekday: 'short' }).format(new Date());
+  const today = String(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(dayName));
+  for (const row of document.querySelectorAll('.hours [data-days]')) {
+    if (!row.dataset.days.split(' ').includes(today)) continue;
+    row.classList.add('today');
+    const tag = document.createElement('span');
+    tag.className = 'today-tag'; tag.textContent = 'Today';
+    row.querySelector('th').append(tag);
+  }
+
+  /* ---------- 6. Phones: show which category you're reading in the sticky bar ---------- */
+  const tabs = [...document.querySelectorAll('.menu-tabs a')];
+  const markTab = () => {
+    let current = null;
+    for (const tab of tabs) {
+      if (document.querySelector(tab.hash).getBoundingClientRect().top < innerHeight * 0.4) current = tab;
+    }
+    for (const tab of tabs) {
+      if (tab === current) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+    }
+  };
+  let waiting = false;
+  addEventListener('scroll', () => {
+    if (waiting) return;
+    waiting = true;                       /* at most one update per screen refresh */
+    requestAnimationFrame(() => { waiting = false; markTab(); });
+  }, { passive: true });
+  markTab();
+
+  /* ---------- 7. SITE CONFIG: demo or live mode ---------- */
   let config = { mode: 'demo' };
   try { config = JSON.parse(document.getElementById('site-config').textContent); } catch {}
   const isHttps = v => typeof v === 'string' && /^https:\/\/[^\s]+$/.test(v.trim());

@@ -88,7 +88,7 @@ async def main():
             if w in (360, 390):
                 cta = await pg.evaluate("(()=>{const r=document.querySelector('.hero .btn').getBoundingClientRect();return r.bottom<=innerHeight})()")
                 check(f"{w}x{h}: 'View the menu' visible without scrolling", cta)
-            await pg.screenshot(path=str(HERE / "screenshots" / f"full-{w}.png"), full_page=True)
+            await pg.screenshot(path=str(HERE / "screenshots" / f"full-{w}.jpg"), full_page=True, type="jpeg", quality=80)
             await ctx.close()
 
         # ---------- Navigation and anchors ----------
@@ -199,7 +199,7 @@ async def main():
         check("Keyboard: skip link moves to the menu", await heading_in_view(pg, "#menu-title"))
         await pg.evaluate("scrollTo(0,0); document.activeElement.blur()")
         no_outline, seen = [], 0
-        for _ in range(40):
+        for _ in range(60):
             await pg.keyboard.press("Tab")
             info = await pg.evaluate("""(()=>{const e=document.activeElement;if(!e||e===document.body)return null;const s=getComputedStyle(e);
                 return [e.textContent.trim().slice(0,25), s.outlineStyle!=='none' && parseFloat(s.outlineWidth)>=2]})()""")
@@ -220,10 +220,85 @@ async def main():
         check("Below-the-fold photos are lazy-loaded", SRC.count('loading="lazy"') == 5)
         check("Every photo has width and height (no layout shift)", all('width="' in t and 'height="' in t for t in re.findall(r"<img[^>]*>", SRC)))
 
+        # ---------- Round three: layout, questions, sharing, printing ----------
+        for w, h in [(900, 700), (1024, 768), (1440, 900), (1920, 1080), (2560, 1300)]:
+            ctx, pg = await page_with(b, w, h)
+            # The barista's face spans 41-58% across and 13-52% down hero-counter.webp.
+            # Work out where that lands on screen after object-fit: cover, then compare.
+            gap = await pg.evaluate("""(()=>{
+                const i=document.querySelector('.hero-photo'), r=i.getBoundingClientRect();
+                const k=Math.max(r.width/1500, r.height/1000), pos=parseFloat(getComputedStyle(i).objectPosition)/100;
+                const faceLeft=r.left+(r.width-1500*k)*pos+0.41*1500*k;
+                const right=Math.max(...[...document.querySelectorAll('.hero .ln,.hero-lede,.hero .btn')].map(e=>{
+                    const g=document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().right}));
+                return Math.round(faceLeft-right)})()""")
+            check(f"{w}px: hero text stays clear of the barista's face", gap > 0, f"{gap}px gap")
+            ov = await pg.evaluate("document.documentElement.scrollWidth - innerWidth")
+            check(f"{w}px: no horizontal overflow (extra widths)", ov <= 0, ov)
+            await ctx.close()
+        widths = []
+        for w in (1240, 1440, 1920, 2560):
+            ctx, pg = await page_with(b, w, 900)
+            widths.append(await pg.evaluate("document.querySelector('.from').getBoundingClientRect().width"))
+            await ctx.close()
+        check("Content never gets narrower on a wider screen", widths == sorted(widths), widths)
+
+        ctx, pg = await page_with(b, 1440, 900)
+        lefts = await pg.evaluate("""['.logo','#hero-title','.from a','#favs-title','.space-wide','#space-title','#visit-title','.faq h3','.foot .logo']
+            .map(s=>Math.round(document.querySelector(s).getBoundingClientRect().left))""")
+        check("1440px: logo, headline and section titles share one left edge", max(lefts) - min(lefts) <= 1, lefts)
+        hs = await pg.evaluate("[...document.querySelectorAll('.fav img')].map(i=>Math.round(i.getBoundingClientRect().height))")
+        check("1440px: both favourite photos are the same height", abs(hs[0] - hs[1]) <= 2, hs)
+        today = await pg.evaluate("[document.querySelectorAll('.hours .today').length, document.querySelectorAll('.today-tag').length]")
+        check("Hours: exactly one row is marked Today", today == [1, 1], today)
+        days = await pg.evaluate("[...document.querySelectorAll('.hours [data-days]')].flatMap(r=>r.dataset.days.split(' ')).sort().join('')")
+        check("Hours: every day of the week is covered once", days == "0123456", days)
+        squash = "s=>s.replace(/\\s/g,'')"
+        same = await pg.evaluate("(()=>{const q=" + squash + """;const f=q(document.querySelector('.foot-hours').textContent);
+            return [...document.querySelectorAll('.hours td')].every(td=>f.includes(q(td.textContent)))})()""")
+        check("Hours: the footer matches the table", same)
+        await tap(pg, ".faq-list summary"); await pg.wait_for_timeout(200)
+        check("Questions: tapping one opens its answer", await pg.is_visible(".faq-list details p"))
+        check("Questions: answers are labelled as samples", "Sample answers" in await pg.text_content(".faq-note"))
+        await tap(pg, ".card-foot .btn"); await pg.wait_for_timeout(900)
+        check("Menu ends with a working link to hours and directions", await heading_in_view(pg, "#visit-title"))
+        await tap(pg, ".maker-actions [data-copy-text]"); await pg.wait_for_timeout(300)
+        check("Footer: Copy email gives feedback", bool((await pg.text_content(".maker-actions [role=status]")).strip()))
+        await ctx.close()
+
+        ctx, pg = await page_with(b, 390, 844)
+        for cat in ["coffee", "non-coffee", "food"]:
+            await tap(pg, f'.menu-tabs a[href="#menu-{cat}"]'); await pg.wait_for_timeout(900)
+            cur = await pg.evaluate("[...document.querySelectorAll('.menu-tabs [aria-current]')].map(a=>a.getAttribute('href'))")
+            check(f"390px: menu bar highlights '{cat}'", cur == [f"#menu-{cat}"], cur)
+        await ctx.close()
+
+        ctx, pg = await page_with(b, 1440, 900)
+        pdf = await pg.pdf(prefer_css_page_size=True)
+        pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
+        check("Printing gives the menu card on one A4 page", pages == 1, f"{pages} pages")
+        await pg.evaluate("""(()=>{const l=document.querySelector('#item-espresso');
+            for(let i=0;i<4;i++){const c=l.cloneNode(true);c.id='item-extra-'+i;l.parentElement.append(c)}})()""")
+        pdf = await pg.pdf(prefer_css_page_size=True)
+        pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
+        check("Printing still fits one page with 14 menu items", pages == 1, f"{pages} pages")
+        await pg.emulate_media(media="print")
+        check("Printing hides everything except the menu", await pg.is_visible(".card") and not await pg.is_visible(".hero") and not await pg.is_visible(".foot"))
+        await ctx.close()
+
+        for tag in ["og:title", "og:description", "og:type", "og:image:alt"]:
+            check(f"Link preview: {tag} is set", f'<meta property="{tag}" content="' in SRC)
+        check("Link preview: the share image file exists", (HERE.parent / "assets/photos/share.jpg").exists())
+        live = re.sub(r"<!--.*?-->", "", SRC, flags=re.S)
+        og = re.search(r'property="og:image" content="([^"]*)"', live)
+        check("Link preview: no placeholder address is live", og is None or (og[1].startswith("https://") and "YOUR-SITE" not in og[1]))
+        check("No third-party scripts, styles or images", not re.search(r'<(script|link|img|iframe)[^>]+(src|href)="(https?:)?//', live))
+
         # ---------- axe-core accessibility scan ----------
         if AXE.exists():
             for w, h in [(390, 844), (1440, 900)]:
                 ctx, pg = await page_with(b, w, h)
+                await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
                 await pg.add_script_tag(path=str(AXE))
                 res = await pg.evaluate("axe.run(document,{resultTypes:['violations']})")
                 v = [f"{x['id']} ({len(x['nodes'])})" for x in res["violations"]]

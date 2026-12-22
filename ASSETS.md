@@ -21,19 +21,21 @@ I cropped, resized and converted them to WebP for this site:
 | favourite-milk-coffees.webp | products-01.jpg (centre crop) | 560×700 | Favourite: House Latte | Ring of milk coffees from above |
 | space-interior.webp | about.jpg (full frame) | 1900×710 | The space (desktop) | Café interior from above |
 | space-interior-phone.webp | about.jpg (3:2 crop) | 900×600 | The space (phones) | same |
+| space-interior-600.webp | about.jpg (3:2 crop) | 600 wide | The space (small phones, via srcset) | same |
 | space-coffee-sacks.webp | products-03.jpg | 800×449 | The space | Sacks of green coffee |
 | space-beans.webp | bg.jpg | 800×610 | The space | Roasted beans |
+| share.jpg | intro.jpg, plus the name and a line of text | 1200×630 | Link preview on Facebook and Messenger | Barista beside the name Northbrew |
 
 ## Photos to shoot or replace for a real client
 
 Use these sizes or larger, in JPG or WebP (the site expects WebP):
 
-1. **Hero:** 1600×2000 or 1500×1000. The counter or a cup by the window, in warm light. Keep the left 40% calm and dark, because on desktop the headline sits there.
+1. **Hero:** 1600×2000 or 1500×1000. The counter or a cup by the window, in warm light. Put the person or cup right of centre: on desktop the left side of the photo fades out behind the headline.
 2. **Favourite 1:** 1200×800 (3:2). The best-selling food, close-up.
 3. **Favourite 2:** 1000×1250 (4:5). The signature drink, plain background.
-4. **Interior:** 1500×1500 (square crop on desktop). The room with daylight.
-5. **Two details:** 800×1000 each. Hands, beans, cups or texture.
-6. **Share image (recommended):** 1200×630. Shown when the link is posted on Facebook. Add `<meta property="og:image">` once it exists on a real domain.
+4. **Interior:** 1900×710 for desktop, plus a 900×600 crop for phones. The room with daylight.
+5. **Two details:** 800×600 each. Hands, beans, cups or texture.
+6. **Share image:** 1200×630. Replaces `share.jpg`. See "The link preview" in docs/editing-guide.md.
 
 ## Fonts
 

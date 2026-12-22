@@ -1,18 +1,18 @@
 # Tests
 
-Run on 9 December 2026 in this workspace: headless Chromium through Playwright 1.63, served with `python3 -m http.server 8000`.
+Run on 23 December 2026: headless Chromium through Playwright, served with `python3 -m http.server 8000`.
 **Everything below is emulation. Nothing has been checked on a real phone yet.**
 
 ## Summary
 
 | Check | Result |
 |---|---|
-| Automated checks (`tests/run_tests.py`) | **87 of 87 pass** |
-| axe-core 4 (390 px and 1440 px) | No violations |
-| Lighthouse 12, mobile profile (simulated throttling) | Performance 99 · Accessibility 100 · Best Practices 100 · SEO 63 |
-| Lighthouse metrics | FCP 1.3 s · LCP 2.0 s · TBT 60 ms · CLS 0 |
+| Automated checks (`tests/run_tests.py`) | **120 of 120 pass** |
+| axe-core 4 (390 px and 1440 px, with every panel open) | No violations |
+| Lighthouse 12, mobile profile, two runs | Performance 99 and 100 · Accessibility 100 · Best Practices 100 · SEO 63 |
+| Lighthouse metrics | FCP 1.4 s · LCP 1.5–2.0 s · TBT 10–50 ms · CLS 0 |
 
-**SEO 63 is expected.** The only failing SEO audit is "Page is blocked from indexing", which is the `noindex` tag the brief requires for a fictional demo. The remaining Lighthouse suggestions (text compression, cache lifetimes) come from Python's test server. Cloudflare Pages handles both automatically.
+**SEO 63 is expected.** The only failing SEO audit is "Page is blocked from indexing", which is the `noindex` tag a fictional demo needs.
 
 ## Bugs that testing caught and fixed
 
@@ -30,7 +30,16 @@ Changes: Gloock wordmark and headings; the menu as a printed card; a shorter her
 7. **Hero button cut off at large window sizes.** The frame had a fixed height, and tall text pushed **View the menu** out of it. The frame now uses `min-height`. New check: "1440px: hero buttons sit fully inside the photo frame".
 8. **Space link test.** The section now opens with the wide photo, so the test checks the section's top edge instead of its heading.
 
-All 87 checks pass again. The visual review at 1600×920 (your window size), 1440, 768, 390 and 360 px was done from screenshots.
+All 87 checks passed at that point. The visual review at 1600×920 (your window size), 1440, 768, 390 and 360 px was done from screenshots.
+
+## Third round (23 December 2026)
+
+Changes: new hero, aligned photos, questions and answers, "Today" in the hours, current category on phones, one-page printed menu, link preview. Details are in docs/audit.md.
+
+The first 87 checks are all still here. 33 were added, and three were adjusted: screenshots now save as JPG, the keyboard check covers 60 Tab presses because there are more controls, and the accessibility scan opens every panel first.
+
+9. **Content width.** The new check "Content never gets narrower on a wider screen" failed on its first run (1116 px, then 1096 px). The side padding is now capped, and the check passes.
+10. **Printing.** The menu first spilled onto a second page. It's now one A4 page and holds up to 14 items, with checks for both.
 
 ## Not run
 
@@ -126,12 +135,45 @@ All 87 checks pass again. The visual review at 1600×920 (your window size), 144
 | Pass | No JS: favourites still name and link their items |
 | Pass | Keyboard: first Tab reaches 'Skip to the menu' |
 | Pass | Keyboard: skip link moves to the menu |
-| Pass | Keyboard: all 38 focused controls show a visible outline |
+| Pass | Keyboard: all 58 focused controls show a visible outline |
 | Pass | Reduced motion: smooth scrolling is off |
 | Pass | Every photo has descriptive alt text |
 | Pass | Below-the-fold photos are lazy-loaded |
 | Pass | Every photo has width and height (no layout shift) |
+| Pass | 900px: hero text stays clear of the barista's face |
+| Pass | 900px: no horizontal overflow (extra widths) |
+| Pass | 1024px: hero text stays clear of the barista's face |
+| Pass | 1024px: no horizontal overflow (extra widths) |
+| Pass | 1440px: hero text stays clear of the barista's face |
+| Pass | 1440px: no horizontal overflow (extra widths) |
+| Pass | 1920px: hero text stays clear of the barista's face |
+| Pass | 1920px: no horizontal overflow (extra widths) |
+| Pass | 2560px: hero text stays clear of the barista's face |
+| Pass | 2560px: no horizontal overflow (extra widths) |
+| Pass | Content never gets narrower on a wider screen |
+| Pass | 1440px: logo, headline and section titles share one left edge |
+| Pass | 1440px: both favourite photos are the same height |
+| Pass | Hours: exactly one row is marked Today |
+| Pass | Hours: every day of the week is covered once |
+| Pass | Hours: the footer matches the table |
+| Pass | Questions: tapping one opens its answer |
+| Pass | Questions: answers are labelled as samples |
+| Pass | Menu ends with a working link to hours and directions |
+| Pass | Footer: Copy email gives feedback |
+| Pass | 390px: menu bar highlights 'coffee' |
+| Pass | 390px: menu bar highlights 'non-coffee' |
+| Pass | 390px: menu bar highlights 'food' |
+| Pass | Printing gives the menu card on one A4 page |
+| Pass | Printing still fits one page with 14 menu items |
+| Pass | Printing hides everything except the menu |
+| Pass | Link preview: og:title is set |
+| Pass | Link preview: og:description is set |
+| Pass | Link preview: og:type is set |
+| Pass | Link preview: og:image:alt is set |
+| Pass | Link preview: the share image file exists |
+| Pass | Link preview: no placeholder address is live |
+| Pass | No third-party scripts, styles or images |
 | Pass | axe-core at 390px: no violations |
 | Pass | axe-core at 1440px: no violations |
 
-To reproduce: see "Run the tests" in README.md. Full-page screenshots (JPG) are in `tests/screenshots/`.
+To reproduce: see "Run the tests" in docs/editing-guide.md. Full-page screenshots are in `tests/screenshots/`.

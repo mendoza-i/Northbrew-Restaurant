@@ -337,7 +337,7 @@
  {
   "test": "Demo: Copy message gives feedback (copied, or select-and-copy fallback)",
   "pass": true,
-  "detail": "Copying was blocked. The text is selected, so press Ctrl+C or long-press to copy."
+  "detail": "Your message"
  },
  {
   "test": "Live: valid values become real links",
@@ -400,7 +400,7 @@
   "detail": ""
  },
  {
-  "test": "Keyboard: all 38 focused controls show a visible outline",
+  "test": "Keyboard: all 58 focused controls show a visible outline",
   "pass": true,
   "detail": "[]"
  },
@@ -421,6 +421,171 @@
  },
  {
   "test": "Every photo has width and height (no layout shift)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "900px: hero text stays clear of the barista's face",
+  "pass": true,
+  "detail": "217px gap"
+ },
+ {
+  "test": "900px: no horizontal overflow (extra widths)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "1024px: hero text stays clear of the barista's face",
+  "pass": true,
+  "detail": "242px gap"
+ },
+ {
+  "test": "1024px: no horizontal overflow (extra widths)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "1440px: hero text stays clear of the barista's face",
+  "pass": true,
+  "detail": "166px gap"
+ },
+ {
+  "test": "1440px: no horizontal overflow (extra widths)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "1920px: hero text stays clear of the barista's face",
+  "pass": true,
+  "detail": "185px gap"
+ },
+ {
+  "test": "1920px: no horizontal overflow (extra widths)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "2560px: hero text stays clear of the barista's face",
+  "pass": true,
+  "detail": "256px gap"
+ },
+ {
+  "test": "2560px: no horizontal overflow (extra widths)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "Content never gets narrower on a wider screen",
+  "pass": true,
+  "detail": "[1116, 1116, 1116, 1116]"
+ },
+ {
+  "test": "1440px: logo, headline and section titles share one left edge",
+  "pass": true,
+  "detail": "[162, 162, 162, 162, 162, 162, 162, 162, 162]"
+ },
+ {
+  "test": "1440px: both favourite photos are the same height",
+  "pass": true,
+  "detail": "[471, 471]"
+ },
+ {
+  "test": "Hours: exactly one row is marked Today",
+  "pass": true,
+  "detail": "[1, 1]"
+ },
+ {
+  "test": "Hours: every day of the week is covered once",
+  "pass": true,
+  "detail": "0123456"
+ },
+ {
+  "test": "Hours: the footer matches the table",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Questions: tapping one opens its answer",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Questions: answers are labelled as samples",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Menu ends with a working link to hours and directions",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Footer: Copy email gives feedback",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "390px: menu bar highlights 'coffee'",
+  "pass": true,
+  "detail": "['#menu-coffee']"
+ },
+ {
+  "test": "390px: menu bar highlights 'non-coffee'",
+  "pass": true,
+  "detail": "['#menu-non-coffee']"
+ },
+ {
+  "test": "390px: menu bar highlights 'food'",
+  "pass": true,
+  "detail": "['#menu-food']"
+ },
+ {
+  "test": "Printing gives the menu card on one A4 page",
+  "pass": true,
+  "detail": "1 pages"
+ },
+ {
+  "test": "Printing still fits one page with 14 menu items",
+  "pass": true,
+  "detail": "1 pages"
+ },
+ {
+  "test": "Printing hides everything except the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Link preview: og:title is set",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Link preview: og:description is set",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Link preview: og:type is set",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Link preview: og:image:alt is set",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Link preview: the share image file exists",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Link preview: no placeholder address is live",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "No third-party scripts, styles or images",
   "pass": true,
   "detail": ""
  },
